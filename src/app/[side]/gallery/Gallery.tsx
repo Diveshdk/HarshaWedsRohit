@@ -5,8 +5,13 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { img, type ImageKey } from "@/content/images";
 
-/* Replace these keys with real wedding photographs (see content/images.ts). */
+/* The first section holds real photos of the couple; the rest are placeholders to replace (see content/images.ts). */
 const SECTIONS: { name: string; hindi: string; images: ImageKey[] }[] = [
+  {
+    name: "Harshita & Rohit",
+    hindi: "हम दोनों",
+    images: ["couple-golden-field", "couple-meadow", "couple-embrace", "couple-piggyback", "couple-city-lights"],
+  },
   { name: "Our Story", hindi: "कहानी", images: ["jaisalmer-balcony", "jag-mandir", "thar-dunes", "amer-dusk"] },
   { name: "Families", hindi: "परिवार", images: ["patrika-gate", "mubarak-gate", "city-palace-jaipur"] },
   { name: "Engagement", hindi: "सगाई", images: ["silver-art", "sheesh-mahal", "diya-lamp"] },

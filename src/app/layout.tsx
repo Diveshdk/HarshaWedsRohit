@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Mukta, Tiro_Devanagari_Hindi } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { ArchDefs } from "@/components/ornaments";
+import VisitCounter from "@/components/VisitCounter";
 import { siteTitle } from "@/content/wedding";
 
 const cormorant = Cormorant_Garamond({
@@ -16,6 +18,14 @@ const mukta = Mukta({
   variable: "--font-mukta",
   subsets: ["latin", "devanagari"],
   weight: ["300", "400", "500", "600"],
+  display: "swap",
+});
+
+// Great Vibes (SIL Open Font License), latin subset, bundled: next/font/google can't load this face
+const script = localFont({
+  src: "./fonts/GreatVibes-latin.woff2",
+  variable: "--font-greatvibes",
+  weight: "400",
   display: "swap",
 });
 
@@ -41,7 +51,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${mukta.variable} ${tiro.variable}`}>
+    <html lang="en" className={`${cormorant.variable} ${mukta.variable} ${tiro.variable} ${script.variable}`}>
       <body className="antialiased">
         <a
           href="#main"
@@ -50,6 +60,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Skip to content
         </a>
         <ArchDefs />
+        <VisitCounter />
         {children}
       </body>
     </html>

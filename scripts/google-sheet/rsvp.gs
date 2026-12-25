@@ -54,7 +54,7 @@ function doPost(e) {
       return "'" + String(v == null ? "" : v);
     });
     sheet.appendRow(row);
-    return reply({ ok: true, version: 2 });
+    return reply({ ok: true, version: 3 });
   } catch (err) {
     return reply({ ok: false, error: String(err) });
   } finally {
@@ -90,9 +90,29 @@ function styleHeader(sheet) {
   sheet.setFrozenRows(1);
 }
 
-/** Opening the web app link in a browser just shows this, so you can check it is live. */
-function doGet() {
-  return reply({ ok: true, service: "ROHAR RSVPs", version: 2 });
+/**
+ * Opening the web app link in a browser just shows a status, so you can check it is live.
+ * With the key, it also keeps the website's visitor count:
+ *   ?key=…&visit=hit    adds one visitor and returns the new total
+ *   ?key=…&visit=count  returns the total
+ * The total is stored in Project Settings → Script properties as "visitors".
+ */
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  if (p.key !== KEY || !p.visit) return reply({ ok: true, service: "ROHAR RSVPs", version: 3 });
+  const props = PropertiesService.getScriptProperties();
+  if (p.visit === "hit") {
+    const lock = LockService.getScriptLock();
+    lock.waitLock(10000);
+    try {
+      const n = Number(props.getProperty("visitors") || 0) + 1;
+      props.setProperty("visitors", String(n));
+      return reply({ ok: true, visitors: n });
+    } finally {
+      lock.releaseLock();
+    }
+  }
+  return reply({ ok: true, visitors: Number(props.getProperty("visitors") || 0) });
 }
 
 function reply(obj) {

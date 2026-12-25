@@ -2,6 +2,7 @@ import Link from "next/link";
 import { navLinks } from "@/content/routes";
 import { couple, doors, hasRsvp, siteTitle, wedding, type GuestSide } from "@/content/wedding";
 import { Divider, Ph, Toran } from "./ornaments";
+import VisitCounter from "./VisitCounter";
 
 export default function Footer({ side }: { side: GuestSide }) {
   const to = (href: string) => `/${side}${href === "/" ? "" : href}`;
@@ -43,11 +44,23 @@ export default function Footer({ side }: { side: GuestSide }) {
           </Link>
         </p>
         <p className="mt-10 text-xs text-ivory/45">
-          Photographs of Rajasthan shown are openly licensed placeholders —{" "}
+          Photographs of Harshita &amp; Rohit are the family’s own. Other photographs of Rajasthan are openly licensed placeholders —{" "}
           <Link href={to("/credits")} className="underline decoration-dotted hover:text-ivory/70">
             photo credits
           </Link>
           .
+        </p>
+        <VisitCounter show className="mt-8 text-sm text-ivory/70" />
+        <p className="mt-4 text-xs uppercase tracking-[0.25em] text-ivory/55">
+          Made with <span className="text-gold-soft">♡</span> by{" "}
+          <a
+            href="https://diveshkankani.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-ivory underline decoration-gold underline-offset-4 hover:text-gold-soft"
+          >
+            Divesh Kankani
+          </a>
         </p>
       </div>
     </footer>

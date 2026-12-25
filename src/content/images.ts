@@ -3,10 +3,11 @@
  * --------------------------------------------------------------
  * Every photograph on the site is referenced through this file.
  *
- * Right now the entries point to openly licensed placeholder
- * photographs of Rajasthan (Wikimedia Commons — see credits in
- * image-credits.json and on /credits). None of them show Harshita,
- * Rohit or their families.
+ * The "couple-*" entries are photographs of Harshita and Rohit shared
+ * by the family (web copies made by scripts/photos/build.mjs).
+ * All other entries are openly licensed placeholder photographs of
+ * Rajasthan (Wikimedia Commons — see credits in image-credits.json
+ * and on /credits). None of those show Harshita, Rohit or their families.
  *
  * TO REPLACE WITH REAL WEDDING PHOTOS:
  *   1. Put the new file in /public/images/wedding/ (any name).
@@ -15,6 +16,7 @@
  * Nothing else in the codebase needs to change.
  */
 import credits from "./image-credits.json";
+import { couplePhotos, type CouplePhoto } from "./couple";
 
 export type Credit = {
   title: string;
@@ -67,13 +69,14 @@ const alts = {
   "jag-mandir": "A traditional painting of Jag Mandir palace on the lake",
 } as const;
 
-export type ImageKey = keyof typeof alts;
+type CoupleKey = `couple-${CouplePhoto}`;
+export type ImageKey = keyof typeof alts | CoupleKey;
 
 type CreditEntry = Credit & { width: number; height: number };
 const creditMap = credits as Record<string, CreditEntry>;
 
-export const images = Object.fromEntries(
-  (Object.keys(alts) as ImageKey[]).map((key) => {
+const placeholders = Object.fromEntries(
+  (Object.keys(alts) as (keyof typeof alts)[]).map((key) => {
     const c = creditMap[key];
     return [
       key,
@@ -89,6 +92,16 @@ export const images = Object.fromEntries(
       } satisfies SiteImage,
     ];
   }),
-) as Record<ImageKey, SiteImage>;
+) as Record<keyof typeof alts, SiteImage>;
+
+const couple = Object.fromEntries(
+  (Object.keys(couplePhotos) as CouplePhoto[]).map((key) => {
+    const p = couplePhotos[key];
+    const w = p.widths[p.widths.length - 1];
+    return [`couple-${key}`, { src: `/images/couple/${key}-${w}.webp`, width: p.width, height: p.height, alt: p.alt, placeholder: false } satisfies SiteImage];
+  }),
+) as Record<CoupleKey, SiteImage>;
+
+export const images: Record<ImageKey, SiteImage> = { ...placeholders, ...couple };
 
 export const img = (key: ImageKey) => images[key];

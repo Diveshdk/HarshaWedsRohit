@@ -26,7 +26,7 @@ export default function Nav({ side }: { side: GuestSide }) {
   const atHome = pathname === home;
   const [overCourtyard, setOverCourtyard] = useState(atHome);
 
-  // the bar floats transparently while the courtyard is behind it
+  // the bar floats transparently while the opening photograph is behind it
   useEffect(() => {
     const el = atHome ? document.getElementById("arrival") : null;
     if (!el) {
@@ -50,15 +50,15 @@ export default function Nav({ side }: { side: GuestSide }) {
     };
   }, [open]);
 
-  const light = overCourtyard && !open;
+  // over the golden-hour photo the bar is see-through, with dark lettering
+  const clear = overCourtyard && !open;
+  const light = false;
 
   return (
     <>
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-500 ${
-          light
-            ? "bg-linear-to-b from-umber/55 to-transparent"
-            : "bg-ivory shadow-[0_1px_0_var(--color-gold-soft)]"
+          clear ? "bg-transparent" : "bg-ivory shadow-[0_1px_0_var(--color-gold-soft)]"
         }`}
       >
         <nav className="mx-auto flex h-[var(--nav-h)] max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-6" aria-label="Main">

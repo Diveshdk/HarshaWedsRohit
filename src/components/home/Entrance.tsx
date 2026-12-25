@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { couple, doors, guestSides, siteTitle, type GuestSide } from "@/content/wedding";
-import { arrival } from "@/lib/arrival";
 import { cuspedArchPath } from "@/lib/arch";
 import { Lotus, Toran } from "../ornaments";
 import Scene from "./Scene";
@@ -52,8 +51,16 @@ function Door({ side, open, onEnter }: { side: GuestSide; open: boolean; onEnter
         <div className="absolute inset-0 bg-[#c98f5c]" style={{ clipPath: "url(#clip-cusped)" }} />
         <div className="absolute inset-[2.5%] bg-[#eacb9b]" style={{ clipPath: "url(#clip-cusped)" }} />
         <div className="absolute inset-[5%] bottom-0 overflow-hidden bg-umber [perspective:900px]" style={{ clipPath: "url(#clip-cusped)" }}>
-          <Scene name="courtyard" />
-          <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse at 50% 75%, rgba(255,214,140,.55), transparent 70%)" }} />
+          {/* through the doorway: Harshita and Rohit, walking into the light */}
+          {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP (scripts/photos/build.mjs) */}
+          <img
+            src="/images/couple/golden-field-720.webp"
+            alt=""
+            loading="lazy"
+            decoding="async"
+            draggable={false}
+            className="absolute inset-0 size-full object-cover object-[42%_62%]"
+          />
           <Leaf side="left" wood={WOOD[side]} open={open} />
           <Leaf side="right" wood={WOOD[side]} open={open} />
         </div>
@@ -139,7 +146,7 @@ export default function Entrance() {
     };
   }, []);
 
-  /* the chosen door swings open and you walk through it into the courtyard */
+  /* the chosen door swings open and you walk through it into the light */
   useEffect(() => {
     if (!chosen) return;
     const g = gate.current!;
@@ -151,7 +158,6 @@ export default function Entrance() {
       court.current!.animate({ opacity: [0, 1] }, { duration: 380, delay: 1080, easing: "ease-out", fill: "both" }),
     ];
     const t = setTimeout(() => {
-      arrival.throughDoor = true;
       router.push(`/${chosen}`);
     }, 1500);
     return () => {
@@ -235,11 +241,12 @@ export default function Entrance() {
           </div>
         </div>
 
-        {/* the courtyard, shown while the next page takes over */}
-        <div ref={court} className="pointer-events-none absolute inset-0 z-30 opacity-0">
-          <Scene name="courtyard" />
-          <div className="absolute inset-0 bg-umber/45" />
-        </div>
+        {/* golden light through the open door; the next page lifts out of it */}
+        <div
+          ref={court}
+          className="pointer-events-none absolute inset-0 z-30 opacity-0"
+          style={{ background: "radial-gradient(ellipse at 50% 60%, #fffaf1 0%, #fff3df 55%, #f6dfb8 100%)" }}
+        />
       </div>
     </section>
   );
