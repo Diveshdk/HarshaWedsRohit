@@ -16,7 +16,6 @@ type Rsvp = {
   /** Full names of everyone else in the party (guests − 1 of them). */
   guestNames: string[];
   functions: string[];
-  accommodation: boolean;
   arrivalBy: string;
   arrivalDate: string;
   arrivalTime: string;
@@ -49,7 +48,6 @@ export async function POST(req: Request) {
     guests: Math.min(20, Math.max(0, Number(body.guests) || 0)),
     guestNames: Array.isArray(body.guestNames) ? body.guestNames.map((n) => clean(n, 120)).slice(0, 19) : [],
     functions: Array.isArray(body.functions) ? body.functions.map((f) => clean(f, 40)).slice(0, 10) : [],
-    accommodation: body.accommodation === true,
     arrivalBy: mode(body.arrivalBy),
     arrivalDate: clean(body.arrivalDate, 30),
     arrivalTime: clean(body.arrivalTime, 12),
@@ -69,7 +67,6 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "Please enter the full name of every guest." }, { status: 422 });
 
   // One spreadsheet row, in plain words (see scripts/google-sheet/rsvp.gs for the columns).
-  const yes = (b: boolean) => (b ? "Yes" : "No");
   const cap = (m: string) => m.charAt(0).toUpperCase() + m.slice(1);
   const record = {
     receivedAt: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" }),
@@ -79,7 +76,7 @@ export async function POST(req: Request) {
     guests: rsvp.guests,
     guestNames: rsvp.guestNames.join(", "),
     functions: rsvp.functions.map((slug) => rsvpFunctions.find((f) => f.slug === slug)?.name.split(" · ")[0] ?? slug).join(", "),
-    accommodation: rsvp.attending === "yes" ? yes(rsvp.accommodation) : "",
+    accommodation: "", // question removed, column kept like travel below
     travel: "", // question removed; the Sheet keeps its (now empty) column so the columns stay aligned
     arrivalBy: cap(rsvp.arrivalBy),
     // Older copies of the Sheet script have no time column, so they read the time from here…

@@ -2,9 +2,9 @@
 
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { storyChapters } from "@/content/wedding";
+import { isPlaceholder, storyChapters } from "@/content/wedding";
 import { ArchPhoto } from "@/components/frames";
-import { Lotus, Ph } from "@/components/ornaments";
+import { Lotus } from "@/components/ornaments";
 
 const DEVA_NUM = ["१", "२", "३", "४", "५"];
 
@@ -29,9 +29,7 @@ function Chapter({ c, i }: { c: (typeof storyChapters)[number]; i: number }) {
         <h2 className="mt-3 text-5xl sm:text-6xl">{c.title}</h2>
         <p className="mt-2 font-deva text-2xl text-terracotta">{c.hindi}</p>
         <p className="mt-6 font-display text-[1.45rem] italic leading-relaxed text-ink/85">{c.body}</p>
-        <p className="mt-5 text-sm text-ink/60">
-          <Ph text={c.placeholder} />
-        </p>
+        {!isPlaceholder(c.placeholder) && <p className="mt-5 text-sm text-ink/60">{c.placeholder}</p>}
       </motion.div>
     </div>
   );

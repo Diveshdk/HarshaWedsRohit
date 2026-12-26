@@ -4,7 +4,7 @@ import PageHero from "@/components/PageHero";
 import ActionLink, { mapsUrl } from "@/components/ActionLink";
 import { CardFrame, Divider, Lotus, Ph } from "@/components/ornaments";
 import Reveal from "@/components/Reveal";
-import { contactsFor, venue } from "@/content/wedding";
+import { contactsFor, isPlaceholder, venue } from "@/content/wedding";
 import { getSide, type SideProps } from "@/lib/side";
 
 export const metadata: Metadata = { title: "Contact", ...preview("contact") };
@@ -16,7 +16,7 @@ export default async function ContactPage({ params }: SideProps) {
   return (
     <>
       <PageHero hindi="संपर्क" title="The Royal Courtyard" kicker="Contact">
-        For anything at all — travel, stay, timings or simply to send your blessings — we are here.
+        For anything at all — travel, timings or simply to send your blessings — we are here.
       </PageHero>
 
       <div className="mx-auto grid max-w-5xl gap-6 px-4 sm:grid-cols-2 sm:px-6">
@@ -66,9 +66,11 @@ export default async function ContactPage({ params }: SideProps) {
               <ActionLink href={venue.mapQuery ? mapsUrl(venue.mapQuery) : "#"} value={venue.mapQuery} external className="!border-gold !text-ivory hover:!bg-gold hover:!text-maroon-deep">
                 Get directions
               </ActionLink>
-              <ActionLink href={`tel:${digits(venue.phone)}`} value={venue.phone} className="!border-gold !text-ivory hover:!bg-gold hover:!text-maroon-deep">
-                Call
-              </ActionLink>
+              {!isPlaceholder(venue.phone) && (
+                <ActionLink href={`tel:${digits(venue.phone)}`} value={venue.phone} className="!border-gold !text-ivory hover:!bg-gold hover:!text-maroon-deep">
+                  Call
+                </ActionLink>
+              )}
             </div>
           </CardFrame>
         </Reveal>

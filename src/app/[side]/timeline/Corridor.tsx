@@ -2,11 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { Fragment } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import type { GuestSide, Milestone } from "@/content/wedding";
+import { isPlaceholder, type GuestSide, type Milestone } from "@/content/wedding";
 import { img } from "@/content/images";
 import { cuspedArchPath } from "@/lib/arch";
-import { Ph } from "@/components/ornaments";
 import ActionLink, { mapsUrl } from "@/components/ActionLink";
 
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
@@ -74,19 +74,17 @@ function Room({ m, i, side }: { m: Milestone; i: number; side: GuestSide }) {
           <h2 className="mt-1 text-4xl uppercase tracking-[0.05em] sm:text-5xl">{m.title}</h2>
           <p className="mt-4 text-ink/80">{m.description}</p>
           <dl className={`mt-6 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-left text-[0.95rem] ${right ? "lg:ml-auto" : ""} mx-auto max-w-sm lg:mx-0`}>
-            <dt className="eyebrow !text-[0.65rem] leading-7">Date</dt>
-            <dd><Ph text={m.date} /></dd>
-            {m.time && (
-              <>
-                <dt className="eyebrow !text-[0.65rem] leading-7">Time</dt>
-                <dd><Ph text={m.time} /></dd>
-              </>
-            )}
-            {m.venue && (
-              <>
-                <dt className="eyebrow !text-[0.65rem] leading-7">Venue</dt>
-                <dd><Ph text={m.venue} /></dd>
-              </>
+            {[
+              ["Date", m.date],
+              ["Time", m.time],
+              ["Venue", m.venue],
+            ].map(([label, value]) =>
+              isPlaceholder(value) ? null : (
+                <Fragment key={label}>
+                  <dt className="eyebrow !text-[0.65rem] leading-7">{label}</dt>
+                  <dd>{value}</dd>
+                </Fragment>
+              ),
             )}
             {m.dressCode && (
               <>

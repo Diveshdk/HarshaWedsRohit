@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { preview } from "@/lib/meta";
 import PageHero from "@/components/PageHero";
 import { ArchPhoto } from "@/components/frames";
-import { Divider, Ph } from "@/components/ornaments";
+import { Divider } from "@/components/ornaments";
 import Reveal from "@/components/Reveal";
 import { dressCodesFor } from "@/content/wedding";
 import { getSide, type SideProps } from "@/lib/side";
@@ -71,7 +71,7 @@ export default async function DressCodePage({ params }: SideProps) {
       <div className="mx-auto mt-20 max-w-xl px-4 text-center">
         <Divider />
         <p className="mt-6 text-ink/70">
-          Comfortable footwear is wise for the outdoor functions. <Ph text="[ANY ADDITIONAL DRESS NOTES FROM THE FAMILIES]" />
+          Comfortable footwear is wise for the outdoor functions.
         </p>
       </div>
     </>

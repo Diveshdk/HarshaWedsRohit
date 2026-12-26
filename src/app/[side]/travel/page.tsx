@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { preview } from "@/lib/meta";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
+import ActionLink, { mapsUrl } from "@/components/ActionLink";
 import { ArchPhoto } from "@/components/frames";
-import { CardFrame, Divider, Ph } from "@/components/ornaments";
+import { Divider, Ph } from "@/components/ornaments";
 import Reveal from "@/components/Reveal";
-import { hasRsvp, travel, venue } from "@/content/wedding";
+import { hasRsvp, isPlaceholder, sights, travel, venue } from "@/content/wedding";
 import { getSide, type SideProps } from "@/lib/side";
 
 export const metadata: Metadata = { title: "Travel", ...preview("travel") };
@@ -39,24 +40,17 @@ const Icons = {
       <circle cx="33" cy="36" r="4" />
     </svg>
   ),
-  stay: (
-    <svg viewBox="0 0 48 48" {...icon} aria-hidden>
-      <path d="M6 42h36M10 42V20h28v22M14 20c0-6 4-10 10-12 6 2 10 6 10 12" />
-      <path d="M20 42v-9a4 4 0 0 1 8 0v9M14 26h4M30 26h4M24 4v4" />
-    </svg>
-  ),
-  parking: (
-    <svg viewBox="0 0 48 48" {...icon} aria-hidden>
-      <rect x="8" y="8" width="32" height="32" rx="2" />
-      <path d="M19 34V14h7a6 6 0 0 1 0 12h-7" />
-    </svg>
-  ),
+
 };
 
-function Leg({ id, title, hindi, iconKey, children }: { id: string; title: string; hindi: string; iconKey: keyof typeof Icons; children: React.ReactNode }) {
+/* Google Maps route; with no start point it begins from wherever the guest is */
+const directions = (to: string, from?: string) =>
+  `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(to)}${from ? `&origin=${encodeURIComponent(from)}` : ""}`;
+
+function Leg({ id, title, hindi, iconKey, from, children }: { id: string; title: string; hindi: string; iconKey: keyof typeof Icons; from?: string; children: React.ReactNode }) {
   return (
-    <Reveal>
-      <section id={id} className="relative scroll-mt-28 bg-ivory-deep/60 px-6 pb-8 pt-10 text-center">
+    <Reveal className="h-full">
+      <section id={id} className="relative flex h-full scroll-mt-28 flex-col bg-ivory-deep/60 px-6 pb-8 pt-10 text-center">
         <div className="pointer-events-none absolute inset-2 border border-gold/50" />
         <div className="mx-auto flex size-20 items-center justify-center bg-sand-light" style={{ clipPath: "url(#clip-cusped-low)" }}>
           {Icons[iconKey]}
@@ -64,22 +58,32 @@ function Leg({ id, title, hindi, iconKey, children }: { id: string; title: strin
         <p className="mt-4 font-deva text-lg text-terracotta">{hindi}</p>
         <h2 className="text-3xl uppercase tracking-[0.06em]">{title}</h2>
         <div className="mt-4 text-left text-ink/80">{children}</div>
+        {venue.mapQuery && (
+          <div className="relative mt-auto pt-6">
+            <ActionLink href={directions(venue.mapQuery, from)} external>
+              {from ? "Route to venue" : "Directions from here"}
+            </ActionLink>
+          </div>
+        )}
       </section>
     </Reveal>
   );
 }
 
-const Row = ({ k, v }: { k: string; v: string }) => (
-  <div className="flex justify-between gap-4 border-b border-dashed border-gold/50 py-2 text-[0.95rem]">
-    <span className="eyebrow !text-[0.62rem] leading-6">{k}</span>
-    <span className="text-right">
-      <Ph text={v} />
-    </span>
-  </div>
-);
+/* rows and notes that are still [PLACEHOLDERS] are left out */
+const Row = ({ k, v }: { k: string; v: string }) =>
+  isPlaceholder(k) || isPlaceholder(v) ? null : (
+    <div className="flex justify-between gap-4 border-b border-dashed border-gold/50 py-2 text-[0.95rem]">
+      <span className="eyebrow !text-[0.62rem] leading-6">{k}</span>
+      <span className="text-right">{v}</span>
+    </div>
+  );
+
+const Note = ({ text }: { text: string }) => (isPlaceholder(text) ? null : <p className="mt-4 text-sm">{text}</p>);
 
 export default async function TravelPage({ params }: SideProps) {
   const side = await getSide(params);
+  const hasLocal = !isPlaceholder(travel.local.notes);
   return (
     <>
       <PageHero hindi="सफ़र" title="The Journey to the Wedding" kicker="Getting here">
@@ -92,9 +96,8 @@ export default async function TravelPage({ params }: SideProps) {
             ["air", "By Air"],
             ["train", "By Train"],
             ["road", "By Road"],
-            ["local", "Local Transport"],
-            ["stay", "Stay"],
-            ["parking", "Parking"],
+            ...(hasLocal ? [["local", "Local Transport"]] : []),
+            ["explore", "Places to Visit"],
           ].map(([id, label]) => (
             <a key={id} href={`#${id}`} className="hover:text-terracotta">
               {label}
@@ -103,65 +106,66 @@ export default async function TravelPage({ params }: SideProps) {
         </nav>
 
         <div className="grid gap-6 md:grid-cols-3">
-          <Leg id="air" title="By Air" hindi="हवाई मार्ग" iconKey="air">
+          <Leg id="air" title="By Air" hindi="हवाई मार्ग" iconKey="air" from="Dr. Babasaheb Ambedkar International Airport, Nagpur">
             <Row k="Airport" v={travel.air.airport} />
             <Row k="To venue" v={travel.air.distance} />
-            <p className="mt-4 text-sm"><Ph text={travel.air.notes} /></p>
+            <Note text={travel.air.notes} />
           </Leg>
-          <Leg id="train" title="By Train" hindi="रेल मार्ग" iconKey="train">
+          <Leg id="train" title="By Train" hindi="रेल मार्ग" iconKey="train" from="Chandrapur Railway Station, Maharashtra">
             <Row k="Station" v={travel.train.station} />
             <Row k="To venue" v={travel.train.distance} />
-            <p className="mt-4 text-sm"><Ph text={travel.train.notes} /></p>
+            <Note text={travel.train.notes} />
           </Leg>
           <Leg id="road" title="By Road" hindi="सड़क मार्ग" iconKey="road">
             {travel.road.from.map((r, i) => (
               <Row key={i} k={r.city} v={r.time} />
             ))}
-            <p className="mt-4 text-sm"><Ph text={travel.road.notes} /></p>
+            <Note text={travel.road.notes} />
           </Leg>
         </div>
 
-        <div className="mt-16 grid items-center gap-10 md:grid-cols-[1fr_1.3fr]">
-          <Reveal>
-            <ArchPhoto image="jaisalmer-fort" className="mx-auto aspect-[4/5] w-full max-w-[380px]" sizes="380px" />
-          </Reveal>
-          <div className="space-y-6">
+        {hasLocal && (
+          <div className="mt-16 grid items-center gap-10 md:grid-cols-[1fr_1.3fr]">
+            <Reveal>
+              <ArchPhoto image="jaisalmer-fort" className="mx-auto aspect-[4/5] w-full max-w-[380px]" sizes="380px" />
+            </Reveal>
             <Leg id="local" title="Local Transport" hindi="स्थानीय यातायात" iconKey="local">
-              <p><Ph text={travel.local.notes} /></p>
-            </Leg>
-            <Leg id="parking" title="Parking" hindi="पार्किंग" iconKey="parking">
-              <p><Ph text={travel.parking} /></p>
+              <p>{travel.local.notes}</p>
             </Leg>
           </div>
-        </div>
+        )}
 
-        <section id="stay" className="mt-20 scroll-mt-28" aria-labelledby="stay-h">
+        <p className="mt-12 text-center text-ink/75">
+          Need help with travel?{" "}
+          {hasRsvp(side) && (
+            <>
+              Mention it on your{" "}
+              <Link href={`/${side}/rsvp`} className="text-maroon underline decoration-gold underline-offset-4">RSVP</Link> or{" "}
+            </>
+          )}
+          <Link href={`/${side}/contact`} className="text-maroon underline decoration-gold underline-offset-4">{hasRsvp(side) ? "contact the family" : "Contact the family"}</Link>.
+        </p>
+
+        <section id="explore" className="mt-20 scroll-mt-28" aria-labelledby="explore-h">
           <div className="text-center">
-            <p className="font-deva text-xl text-terracotta">ठहराव</p>
-            <h2 id="stay-h" className="text-4xl uppercase tracking-[0.06em]">Where to Stay</h2>
+            <p className="font-deva text-xl text-terracotta">दर्शन</p>
+            <h2 id="explore-h" className="text-4xl uppercase tracking-[0.06em]">Places to Visit</h2>
             <Divider className="mt-4" />
+            <p className="mx-auto mt-4 max-w-md text-ink/75">Have some time to spare? Here is what to see in and around Chandrapur.</p>
           </div>
-          <div className="mt-10 grid gap-6 sm:grid-cols-3">
-            {travel.stay.map((h, i) => (
-              <Reveal key={i} delay={i * 0.08}>
-                <CardFrame className="h-full bg-ivory-deep/60 px-6 py-8 text-center">
-                  <p className="font-display text-5xl text-gold/80">{["१", "२", "३"][i]}</p>
-                  <h3 className="mt-2 text-2xl"><Ph text={h.name} /></h3>
-                  <p className="mt-2 text-sm text-ink/70"><Ph text={h.note} /></p>
-                </CardFrame>
-              </Reveal>
+          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {sights.map((p) => (
+              <li key={p.name} className="flex flex-col items-center border border-gold/60 bg-ivory-deep/60 px-6 py-8 text-center">
+                <h3 className="text-2xl">{p.name}</h3>
+                <p className="mb-5 mt-2 text-sm text-ink/70">{p.note}</p>
+                <div className="mt-auto">
+                  <ActionLink href={mapsUrl(`${p.name}, Chandrapur`)} external>
+                    View on Google
+                  </ActionLink>
+                </div>
+              </li>
             ))}
-          </div>
-          <p className="mt-10 text-center text-ink/75">
-            Need help with travel or a room?{" "}
-            {hasRsvp(side) && (
-              <>
-                Mention it on your{" "}
-                <Link href={`/${side}/rsvp`} className="text-maroon underline decoration-gold underline-offset-4">RSVP</Link> or{" "}
-              </>
-            )}
-            <Link href={`/${side}/contact`} className="text-maroon underline decoration-gold underline-offset-4">{hasRsvp(side) ? "contact the coordinator" : "Contact the coordinator"}</Link>.
-          </p>
+          </ul>
         </section>
       </div>
     </>

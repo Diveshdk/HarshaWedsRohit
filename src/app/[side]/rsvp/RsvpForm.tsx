@@ -44,22 +44,6 @@ function Choice({ name, value, checked, onChange, type = "radio", children }: { 
   );
 }
 
-function YesNo({ name, value, onChange, label }: { name: string; value: boolean; onChange: (v: boolean) => void; label: string }) {
-  return (
-    <fieldset>
-      <legend className="eyebrow mb-2 !text-[0.66rem]">{label}</legend>
-      <div className="flex gap-2">
-        <Choice name={name} value="yes" checked={value} onChange={() => onChange(true)}>
-          Yes, please
-        </Choice>
-        <Choice name={name} value="no" checked={!value} onChange={() => onChange(false)}>
-          No, thank you
-        </Choice>
-      </div>
-    </fieldset>
-  );
-}
-
 /** The reply is sealed into an envelope with a wax seal. */
 function Sealed({ name, attending }: { name: string; attending: boolean }) {
   const reduce = useReducedMotion();
@@ -331,7 +315,6 @@ export default function RsvpForm() {
   const [guests, setGuests] = useState(1);
   const [others, setOthers] = useState<string[]>([]);
   const [fns, setFns] = useState<string[]>(rsvpFunctions.map((e) => e.slug));
-  const [accommodation, setAccommodation] = useState(false);
   const [arrival, setArrival] = useState<Leg>(emptyLeg);
   const [ret, setRet] = useState<Leg>(emptyLeg);
   const [message, setMessage] = useState("");
@@ -369,7 +352,6 @@ export default function RsvpForm() {
           guests: attending ? guests : 0,
           guestNames: attending ? others : [],
           functions: attending ? fns : [],
-          accommodation: attending && accommodation,
           arrivalBy: attending ? a.mode : "",
           arrivalDate: attending ? a.day : "",
           arrivalTime: attending ? a.time : "",
@@ -483,7 +465,6 @@ export default function RsvpForm() {
                         ))}
                       </div>
                     </fieldset>
-                    <YesNo name="accommodation" label="Accommodation required?" value={accommodation} onChange={setAccommodation} />
                     <Journey copy={ARRIVAL} leg={arrival} onChange={setArrival} />
                     <Journey copy={RETURN} leg={ret} onChange={setRet} />
                   </div>

@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import { preview } from "@/lib/meta";
-import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import { ArchPhoto } from "@/components/frames";
 import { CardFrame, Divider, Ph } from "@/components/ornaments";
 import ActionLink, { mapsUrl } from "@/components/ActionLink";
 import Reveal from "@/components/Reveal";
-import { places, venue } from "@/content/wedding";
+import { isPlaceholder, places, venue } from "@/content/wedding";
 import { getSide, type SideProps } from "@/lib/side";
 
 export const metadata: Metadata = { title: "The Venue", ...preview("venue") };
@@ -22,7 +21,7 @@ function Block({ title, hindi, children }: { title: string; hindi: string; child
 }
 
 export default async function VenuePage({ params }: SideProps) {
-  const side = await getSide(params);
+  await getSide(params);
   const mapReady = !!venue.mapQuery;
   return (
     <>
@@ -54,9 +53,11 @@ export default async function VenuePage({ params }: SideProps) {
               <ActionLink href={venue.mapQuery ? mapsUrl(venue.mapQuery) : "#"} value={venue.mapQuery} variant="solid" external>
                 Get directions
               </ActionLink>
-              <ActionLink href={`tel:${venue.phone.replace(/\s/g, "")}`} value={venue.phone}>
-                Call the venue
-              </ActionLink>
+              {!isPlaceholder(venue.phone) && (
+                <ActionLink href={`tel:${venue.phone.replace(/\s/g, "")}`} value={venue.phone}>
+                  Call the venue
+                </ActionLink>
+              )}
             </div>
           </CardFrame>
         </Reveal>
@@ -107,13 +108,12 @@ export default async function VenuePage({ params }: SideProps) {
         </section>
 
         {/* practical details */}
-        <section className="mt-20 grid gap-10 md:grid-cols-2" aria-label="Venue details">
-          <Block title="Directions" hindi="मार्ग">
-            <Ph text={venue.directions} />
-          </Block>
-          <Block title="Parking" hindi="पार्किंग">
-            <Ph text={venue.parking} />
-          </Block>
+        <section className={`mt-20 grid gap-10 ${isPlaceholder(venue.directions) ? "mx-auto max-w-2xl" : "md:grid-cols-2"}`} aria-label="Venue details">
+          {!isPlaceholder(venue.directions) && (
+            <Block title="Directions" hindi="मार्ग">
+              {venue.directions}
+            </Block>
+          )}
           <Block title="Nearby landmarks" hindi="आसपास">
             <ul className="space-y-1">
               {venue.landmarks.map((l) => (
@@ -122,12 +122,6 @@ export default async function VenuePage({ params }: SideProps) {
                 </li>
               ))}
             </ul>
-          </Block>
-          <Block title="Accommodation" hindi="ठहराव">
-            <Ph text={venue.accommodation} />{" "}
-            <Link href={`/${side}/travel#stay`} className="text-maroon underline decoration-gold underline-offset-4">
-              Recommended hotels →
-            </Link>
           </Block>
         </section>
       </div>

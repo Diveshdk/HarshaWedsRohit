@@ -7,19 +7,42 @@ type Msg = { from: "you" | "bot"; text: string };
 
 const IDEAS = ["When is the Sangeet?", "Where is the venue?", "What should I wear?"];
 
+/* remembers, for this visit, that the welcome message has already been seen */
+const SEEN = "ask-hint-seen";
+const markSeen = () => {
+  try {
+    sessionStorage.setItem(SEEN, "1");
+  } catch {}
+};
+
 export default function AskAssistant({ side }: { side: GuestSide }) {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Msg[]>([]);
   const [text, setText] = useState("");
   const [waiting, setWaiting] = useState(false);
-  const [hint, setHint] = useState(true);
+  const [hint, setHint] = useState(false);
   const end = useRef<HTMLDivElement>(null);
 
-  /* the invitation to ask: shown once when the site opens, for 5 seconds */
+  /* the invitation to ask: shown once per visit, for 5 seconds */
   useEffect(() => {
-    const t = setTimeout(() => setHint(false), 5000);
-    return () => clearTimeout(t);
+    try {
+      if (sessionStorage.getItem(SEEN)) return;
+    } catch {}
+    const show = setTimeout(() => setHint(true), 0);
+    const hide = setTimeout(() => {
+      setHint(false);
+      markSeen();
+    }, 5000);
+    return () => {
+      clearTimeout(show);
+      clearTimeout(hide);
+    };
   }, []);
+
+  const dismiss = () => {
+    setHint(false);
+    markSeen();
+  };
 
   useEffect(() => {
     end.current?.scrollIntoView({ block: "nearest" });
@@ -48,13 +71,13 @@ export default function AskAssistant({ side }: { side: GuestSide }) {
       <div className="fixed bottom-20 right-3 z-40 flex items-center gap-3">
         {hint && (
           <div className="rise flex max-w-[calc(100vw-6.5rem)] items-center border border-gold bg-ivory text-sm text-maroon shadow-lg">
-            <button type="button" onClick={() => { setHint(false); setOpen(true); }} className="py-2 pl-3 text-left">
+            <button type="button" onClick={() => { dismiss(); setOpen(true); }} className="py-2 pl-3 text-left">
               Ask any question about the wedding
             </button>
-            <button type="button" onClick={() => setHint(false)} aria-label="Dismiss message" className="px-3 py-2 text-xl leading-none">×</button>
+            <button type="button" onClick={dismiss} aria-label="Dismiss message" className="px-3 py-2 text-xl leading-none">×</button>
           </div>
         )}
-        <button type="button" onClick={() => { setHint(false); setOpen(true); }} aria-label="Ask about the wedding"
+        <button type="button" onClick={() => { dismiss(); setOpen(true); }} aria-label="Ask about the wedding"
           className="ask-glow flex size-14 shrink-0 items-center justify-center rounded-full border border-gold bg-maroon text-sm font-semibold text-ivory">
           Ask
         </button>

@@ -5,7 +5,7 @@
  */
 import {
   contactsFor, couple, daysBySide, dressCodesFor, eventsFor, families, faqsFor,
-  hasRsvp, isPlaceholder, places, travel, venue, wedding, type GuestSide,
+  hasRsvp, isPlaceholder, places, sights, travel, venue, wedding, type GuestSide,
 } from "@/content/wedding";
 
 const known = (v: string) => (isPlaceholder(v) ? null : v);
@@ -31,12 +31,14 @@ export function knowledgeFor(side: GuestSide) {
     `Airport: ${travel.air.airport}, ${travel.air.distance}.`,
     `Railway station: ${travel.train.station}.`,
     ...travel.road.from.map((r) => known(r.city) && known(r.time) && `By road from ${r.city}: ${r.time}`),
+    "\n## Places to visit (on the Travel page)",
+    ...sights.map((p) => `- ${p.name}: ${p.note}`),
     "\n## Dress guide",
     ...dressCodesFor(side).map((d) => `${d.event}: ${d.mood}. Women: ${d.women} Men: ${d.men}`),
     "\n## Families",
     ...families.map((f) => `${f.name} (${f.side}, ${f.home}): ${f.members.map((m) => `${m.name} - ${m.relation}`).join("; ")}`),
     "\n## Common questions",
-    ...faqsFor(side).map((q) => (isPlaceholder(q.a) && /\[/.test(q.a) ? null : `Q: ${q.q}\nA: ${q.a}`)),
+    ...faqsFor(side).map((q) => `Q: ${q.q}\nA: ${q.a}`),
     "\n## Who to call (numbers are on the Contact page)",
     ...contactsFor(side).map((c) => known(c.name) && `${c.role}: ${c.name}`),
     hasRsvp(side) ? "\nRSVP: use the RSVP page on this website." : "",

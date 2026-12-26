@@ -41,7 +41,6 @@ export const wedding = {
   date: "Monday, 25 January 2027",
   dateRange: "24 – 25 January 2027",
   city: "Chandrapur",
-  rsvpBy: "[RSVP DEADLINE]",
   invitationLine: "With the blessings of our families, we invite you to celebrate with us.",
 };
 
@@ -70,11 +69,7 @@ export const venue = {
   phone: "[VENUE PHONE]",
   directions:
     "[DIRECTIONS FROM THE CITY CENTRE — e.g. main road, turn-off landmark, approximate drive time]",
-  parking:
-    "[PARKING DETAILS — where guest parking is, valet availability, and drop-off point at the main gate]",
   landmarks: ["Shri Balaji Mandir, Datala Road — where the baraat sets out from"],
-  accommodation:
-    "[ACCOMMODATION DETAILS — whether guest rooms are reserved, and how to request one]",
   gallery: ["city-palace-courtyard", "amer-courtyard", "sheesh-mahal", "mubarak-gate"] as ImageKey[],
 };
 
@@ -603,13 +598,6 @@ export const contacts: Contact[] = [
   { side: "bride", role: "Bride’s Family", name: "Shivdayal Kankani", phone: "+91 96124 96101", whatsapp: "+91 96124 96101" },
   { side: "bride", role: "Bride’s Family", name: "Divesh Kankani", phone: "+91 89287 51144", whatsapp: "+91 89287 51144" },
   { side: "groom", role: "Groom’s Family", name: "Manish Bajaj", phone: "+91 94221 39497", whatsapp: "+91 94221 39497" },
-  {
-    role: "Wedding Coordinator",
-    name: "[COORDINATOR NAME]",
-    phone: "[COORDINATOR PHONE]",
-    whatsapp: "[COORDINATOR PHONE]",
-    note: "For travel, stay and on-the-day help.",
-  },
 ];
 
 /** The guest’s own side first, then the other family, then shared contacts. */
@@ -640,15 +628,19 @@ export const travel = {
   },
   local: {
     notes:
-      "[Shuttle timings between hotels and the venue, taxi apps that work locally, and the coordinator’s number for pickups]",
+      "[Shuttle timings to the venue, taxi apps that work locally, and who to call for pickups]",
   },
-  stay: [
-    { name: "[HOTEL 1]", note: "[Distance from venue · booking code if any]" },
-    { name: "[HOTEL 2]", note: "[Distance from venue · booking code if any]" },
-    { name: "[HOTEL 3]", note: "[Distance from venue · booking code if any]" },
-  ],
-  parking: "[PARKING DETAILS — guest parking, valet, and drop-off at the main gate]",
 };
+
+/* places guests can visit between or after the functions */
+export const sights: { name: string; note: string }[] = [
+  { name: "Mahakali Temple", note: "The city’s best-known temple, dedicated to Goddess Mahakali." },
+  { name: "Anchaleshwar Temple", note: "An old Shiva temple just outside the gates of the Gond fort." },
+  { name: "Chandrapur Fort", note: "The fort of the Gond kings, with its old gateways." },
+  { name: "Ramala Lake", note: "A quiet lake in the heart of the city, good for an evening walk." },
+  { name: "Junona Lake", note: "About 15 km from town, with boating." },
+  { name: "Tadoba Tiger Reserve", note: "Tiger safaris. Book well ahead. The core zone is usually closed on Tuesdays." },
+];
 
 export const dressCodes: {
   /** set when only one side has this function */
@@ -713,7 +705,7 @@ export type Faq = { q: string; a: string; link?: { href: string; label: string }
 /** Links are written without the side; the page adds /bride or /groom. */
 export const faqsFor = (side: GuestSide): Faq[] => {
   const bride = side === "bride";
-  return [
+  const all: Faq[] = [
     {
       q: "What should I wear?",
       a: bride
@@ -729,16 +721,6 @@ export const faqsFor = (side: GuestSide): Faq[] => {
       link: { href: "/venue", label: "Venue & map" },
     },
     {
-      q: "Where can I stay?",
-      a: `[ACCOMMODATION DETAILS]. A list of recommended hotels is on the travel page.${bride ? " Please mention on your RSVP if you would like help with accommodation." : ""}`,
-      link: { href: "/travel", label: "Recommended stays" },
-    },
-    {
-      q: "Is parking available?",
-      a: "[PARKING DETAILS].",
-      link: { href: "/venue", label: "Parking information" },
-    },
-    {
       q: "What time should I arrive?",
       a: `Please arrive 15–20 minutes before the start time listed for each function. On 25 January ${
         bride ? "the baraat is welcomed at Imperial Lawn at 5:00 PM" : "the nikasi is at 3:30 PM, the baraat reaches Imperial Lawn at 5:00 PM"
@@ -747,7 +729,7 @@ export const faqsFor = (side: GuestSide): Faq[] => {
     },
     {
       q: "How do I reach the venue?",
-      a: "The nearest airport is Nagpur, about 2½–3 hours by road, and the local railway station is Chandrapur. [PICKUP ARRANGEMENTS].",
+      a: "The nearest airport is Nagpur, about 2½–3 hours by road, and the local railway station is Chandrapur.",
       link: { href: "/travel", label: "Travel guide" },
     },
     {
@@ -767,4 +749,6 @@ export const faqsFor = (side: GuestSide): Faq[] => {
       link: { href: "/contact", label: "Contact details" },
     },
   ];
+  /* unanswered questions stay hidden until their [PLACEHOLDER] is filled in */
+  return all.filter((f) => !isPlaceholder(f.a));
 };
