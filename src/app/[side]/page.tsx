@@ -3,7 +3,10 @@ import GoldenHero from "@/components/home/GoldenHero";
 import InviteCard from "@/components/home/InviteCard";
 import Moments from "@/components/home/Moments";
 import PalaceDoors from "@/components/home/PalaceDoors";
+import { preview } from "@/lib/meta";
 import { getSide, type SideProps } from "@/lib/side";
+
+export const metadata = preview("home");
 
 export default async function PalacePage({ params }: SideProps) {
   const side = await getSide(params);

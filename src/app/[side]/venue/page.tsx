@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { preview } from "@/lib/meta";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import { ArchPhoto } from "@/components/frames";
@@ -8,7 +9,7 @@ import Reveal from "@/components/Reveal";
 import { places, venue } from "@/content/wedding";
 import { getSide, type SideProps } from "@/lib/side";
 
-export const metadata: Metadata = { title: "The Venue" };
+export const metadata: Metadata = { title: "The Venue", ...preview("venue") };
 
 function Block({ title, hindi, children }: { title: string; hindi: string; children: React.ReactNode }) {
   return (

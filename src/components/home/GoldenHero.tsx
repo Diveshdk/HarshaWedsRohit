@@ -1,5 +1,5 @@
 import { couple, wedding } from "@/content/wedding";
-import { photoSrc } from "@/content/couple";
+import { shootSrc } from "@/content/shoots";
 import Ambience from "./Ambience";
 import Petals from "./Petals";
 
@@ -15,23 +15,24 @@ const MOTES = [
 const at = (s: number) => ({ animationDelay: `${s}s` });
 
 /**
- * The first thing guests see inside: Harshita and Rohit walking into the sunset.
+ * The first thing guests see inside: Harshita and Rohit in each other’s arms at sunset.
  * On phones the photograph fills the screen and the names sit in its sky; on wide
  * screens the photo stands on the right and its pale sky melts into the page.
  * The photograph itself is never filtered — it only drifts gently closer, once.
  */
 export default function GoldenHero() {
-  const photo = photoSrc("golden-field");
+  const photo = shootSrc("shoot-golden-8");
   return (
     <section
       id="arrival"
       className="relative isolate flex min-h-[100svh] overflow-hidden bg-[linear-gradient(180deg,#fffdf9_0%,#fbf1e1_100%)]"
       aria-label="The invitation"
     >
-      {/* the photograph. On phones it starts lower, so the couple (their heads are 54% of the
-          way down it) always stand below the date; its top edge fades into the page's sky */}
-      <div className="absolute inset-x-0 top-[max(7svh,calc(385px-54svh))] -z-10 h-full overflow-hidden max-lg:[mask-image:linear-gradient(180deg,transparent_0%,#000_24%)] short:max-lg:left-[42%] short:max-lg:top-0 short:max-lg:[mask-image:linear-gradient(90deg,transparent_0%,#000_40%)] lg:inset-y-0 lg:left-auto lg:h-auto lg:w-[62%] lg:[mask-image:linear-gradient(90deg,transparent_0%,rgba(0,0,0,.55)_22%,#000_42%)]">
-        {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP copies with srcset (scripts/photos/build.mjs) */}
+      {/* the photograph. On phones it is shown at full width (so 150vw tall) towards the bottom.
+          Their heads are 62vw down it, and the last two values keep them below the date.
+          Its top edge fades into the page's sky */}
+      <div className="absolute inset-x-0 top-[max(calc(100svh-150vw),calc(390px-62vw),calc(57svh-62vw))] -z-10 h-[150vw] short:max-lg:h-full overflow-hidden max-lg:[mask-image:linear-gradient(180deg,transparent_0%,#000_24%)] short:max-lg:left-[42%] short:max-lg:top-0 short:max-lg:[mask-image:linear-gradient(90deg,transparent_0%,#000_40%)] lg:inset-y-0 lg:left-auto lg:h-auto lg:w-[62%] lg:[mask-image:linear-gradient(90deg,transparent_0%,rgba(0,0,0,.55)_22%,#000_42%)]">
+        {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP copies with srcset (scripts/photos/shoots.mjs) */}
         <img
           src={photo.src}
           srcSet={photo.srcSet}
@@ -42,12 +43,12 @@ export default function GoldenHero() {
           fetchPriority="high"
           decoding="async"
           draggable={false}
-          className="drift size-full origin-[42%_70%] object-cover object-[42%_50%] short:max-lg:object-[50%_62%] lg:object-[50%_62%]"
+          className="drift size-full origin-[42%_70%] object-cover object-[50%_50%] short:max-lg:object-[50%_62%] lg:object-[50%_62%]"
         />
         {/* warmth in the sky behind the words (phones), shade under the field — never over their faces */}
-        <div className="absolute inset-x-0 top-0 h-[52%] bg-linear-to-b from-[#fff8ec]/90 via-[#fff8ec]/45 to-transparent lg:hidden" />
+        <div className="absolute inset-x-0 top-0 h-[34%] bg-linear-to-b from-[#fff8ec]/90 via-[#fff8ec]/45 to-transparent lg:hidden" />
       </div>
-      <div className="absolute inset-x-0 bottom-0 -z-10 h-[16%] bg-linear-to-t from-umber/45 to-transparent short:max-lg:hidden lg:left-auto lg:w-[62%] lg:[mask-image:linear-gradient(90deg,transparent_0%,rgba(0,0,0,.55)_22%,#000_42%)]" />
+      <div className="absolute inset-x-0 bottom-0 -z-10 h-[24%] bg-linear-to-t from-umber/65 to-transparent short:max-lg:hidden lg:left-auto lg:w-[62%] lg:[mask-image:linear-gradient(90deg,transparent_0%,rgba(0,0,0,.55)_22%,#000_42%)]" />
 
       {/* gold specks in the sky */}
       <div className="pointer-events-none absolute inset-x-0 top-0 -z-[5] h-[70%]" aria-hidden>

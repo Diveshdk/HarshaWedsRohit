@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { preview } from "@/lib/meta";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import ActionLink, { mapsUrl } from "@/components/ActionLink";
@@ -6,7 +7,7 @@ import CalendarButton from "@/components/CalendarButton";
 import { daysBySide, eventsFor, sideLabel } from "@/content/wedding";
 import { getSide, type SideProps } from "@/lib/side";
 
-export const metadata: Metadata = { title: "Schedule" };
+export const metadata: Metadata = { title: "Schedule", ...preview("schedule") };
 
 export default async function SchedulePage({ params }: SideProps) {
   const side = await getSide(params);

@@ -17,6 +17,7 @@
  */
 import credits from "./image-credits.json";
 import { couplePhotos, type CouplePhoto } from "./couple";
+import { shoots, type ShootKey } from "./shoots";
 
 export type Credit = {
   title: string;
@@ -70,7 +71,7 @@ const alts = {
 } as const;
 
 type CoupleKey = `couple-${CouplePhoto}`;
-export type ImageKey = keyof typeof alts | CoupleKey;
+export type ImageKey = keyof typeof alts | CoupleKey | ShootKey;
 
 type CreditEntry = Credit & { width: number; height: number };
 const creditMap = credits as Record<string, CreditEntry>;
@@ -102,6 +103,10 @@ const couple = Object.fromEntries(
   }),
 ) as Record<CoupleKey, SiteImage>;
 
-export const images: Record<ImageKey, SiteImage> = { ...placeholders, ...couple };
+const shoot = Object.fromEntries(
+  shoots.flatMap((s) => s.photos.map(({ key, src, width, height, alt }) => [key, { src, width, height, alt, placeholder: false } satisfies SiteImage])),
+) as Record<ShootKey, SiteImage>;
+
+export const images: Record<ImageKey, SiteImage> = { ...placeholders, ...couple, ...shoot };
 
 export const img = (key: ImageKey) => images[key];

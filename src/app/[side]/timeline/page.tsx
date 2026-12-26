@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { preview } from "@/lib/meta";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import { milestonesBySide } from "@/content/wedding";
 import Corridor from "./Corridor";
 import { getSide, type SideProps } from "@/lib/side";
 
-export const metadata: Metadata = { title: "The Wedding Journey" };
+export const metadata: Metadata = { title: "The Wedding Journey", ...preview("timeline") };
 
 export default async function TimelinePage({ params }: SideProps) {
   const side = await getSide(params);

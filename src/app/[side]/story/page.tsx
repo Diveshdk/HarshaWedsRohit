@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { preview } from "@/lib/meta";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import { Divider } from "@/components/ornaments";
@@ -7,7 +8,7 @@ import { hasRsvp } from "@/content/wedding";
 import { getSide, type SideProps } from "@/lib/side";
 import StoryChapters from "./StoryChapters";
 
-export const metadata: Metadata = { title: "Their Story" };
+export const metadata: Metadata = { title: "Their Story", ...preview("story") };
 
 export default async function StoryPage({ params }: SideProps) {
   const side = await getSide(params);

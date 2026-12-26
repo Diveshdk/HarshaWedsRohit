@@ -1,15 +1,16 @@
 import Link from "next/link";
-import { photoSrc, type CouplePhoto } from "@/content/couple";
+import { photoSrc } from "@/content/couple";
+import { shootSrc } from "@/content/shoots";
 import type { GuestSide } from "@/content/wedding";
 import { Divider } from "../ornaments";
 import Reveal from "../Reveal";
 
-/* [photo, caption, tilt, how the photo sits in its square, nudge on wide screens] */
-const SHOTS: [CouplePhoto, string, number, string, string][] = [
-  ["piggyback", "Partners in everything", -5, "50% 35%", "md:translate-y-6"],
-  ["embrace", "Can’t stop smiling", 3.5, "50% 30%", "md:-translate-y-4"],
-  ["golden-field", "Golden hour", -2.5, "45% 90%", "md:translate-y-10"],
-  ["city-lights", "City lights", 4.5, "50% 45%", "md:-translate-y-2"],
+/* one photo from each outfit: [photo, caption, tilt, how the photo sits in its square, nudge on wide screens] */
+const SHOTS: [ReturnType<typeof photoSrc> | ReturnType<typeof shootSrc>, string, number, string, string][] = [
+  [shootSrc("shoot-golden-3"), "Swept away", -5, "50% 62%", "md:translate-y-6"],
+  [shootSrc("shoot-lake-14"), "Petals & laughter", 3.5, "50% 12%", "md:-translate-y-4"],
+  [shootSrc("shoot-sea-17"), "Can’t stop smiling", -2.5, "50% 85%", "md:translate-y-10"],
+  [photoSrc("piggyback"), "Partners in everything", 4.5, "50% 35%", "md:-translate-y-2"],
 ];
 
 /** Polaroids of Harshita and Rohit, taped to the page. Swipe through them on a phone. */
@@ -30,10 +31,9 @@ export default function Moments({ side }: { side: GuestSide }) {
         className="relative mt-14 flex snap-x snap-mandatory gap-6 overflow-x-auto px-[14vw] pb-10 pt-6 [scrollbar-width:none] md:mx-auto md:max-w-6xl md:snap-none md:justify-center md:gap-0 md:overflow-visible md:px-8 [&::-webkit-scrollbar]:hidden"
         aria-label="Photos of Harshita and Rohit"
       >
-        {SHOTS.map(([key, caption, tilt, pos, nudge], i) => {
-          const p = photoSrc(key);
+        {SHOTS.map(([p, caption, tilt, pos, nudge], i) => {
           return (
-            <li key={key} className={`w-[72vw] max-w-[300px] shrink-0 snap-center md:-mx-3 md:w-[25%] md:max-w-none md:shrink ${nudge} hover:z-10 focus-within:z-10`}>
+            <li key={p.src} className={`w-[72vw] max-w-[300px] shrink-0 snap-center md:-mx-3 md:w-[25%] md:max-w-none md:shrink ${nudge} hover:z-10 focus-within:z-10`}>
               <div className="bob" style={{ animationDelay: `${i * -1.7}s`, animationDuration: `${6.5 + i}s` }}>
                 <figure
                   className="group relative bg-[#fffdf8] p-3 pb-14 shadow-[0_18px_40px_-18px_rgba(48,32,24,.55),0_2px_6px_rgba(48,32,24,.12)] transition-transform duration-500 ease-out hover:!rotate-0 hover:scale-[1.06] sm:p-3.5 sm:pb-16"

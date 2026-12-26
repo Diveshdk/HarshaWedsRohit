@@ -4,14 +4,16 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { img, type ImageKey } from "@/content/images";
+import { shoots } from "@/content/shoots";
 
-/* The first section holds real photos of the couple; the rest are placeholders to replace (see content/images.ts). */
+/* The first sections hold real photos of the couple, one per shoot; the rest are placeholders to replace (see content/images.ts). */
 const SECTIONS: { name: string; hindi: string; images: ImageKey[] }[] = [
-  {
-    name: "Harshita & Rohit",
-    hindi: "हम दोनों",
-    images: ["couple-golden-field", "couple-meadow", "couple-embrace", "couple-piggyback", "couple-city-lights"],
-  },
+  ...shoots.map((s) => ({
+    name: s.name,
+    hindi: s.hindi,
+    images: [...s.photos.map((p): ImageKey => p.key), ...(s.name === "Golden Hour" ? (["couple-golden-field", "couple-meadow"] as ImageKey[]) : [])],
+  })),
+  { name: "City Lights", hindi: "शहर की रोशनी", images: ["couple-embrace", "couple-piggyback", "couple-city-lights"] },
   { name: "Our Story", hindi: "कहानी", images: ["jaisalmer-balcony", "jag-mandir", "thar-dunes", "amer-dusk"] },
   { name: "Families", hindi: "परिवार", images: ["patrika-gate", "mubarak-gate", "city-palace-jaipur"] },
   { name: "Engagement", hindi: "सगाई", images: ["silver-art", "sheesh-mahal", "diya-lamp"] },
@@ -28,40 +30,94 @@ const SECTIONS: { name: string; hindi: string; images: ImageKey[] }[] = [
 
 type Item = { key: ImageKey; section: string };
 
-function Frame({ item, onOpen, index }: { item: Item; onOpen: () => void; index: number }) {
-  const im = img(item.key);
-  const jharokha = index % 5 === 1;
+/* How tall each tile is (height ÷ width) and which part of the photo it keeps.
+   Varied heights give the pinboard look; the whole photo shows when opened. */
+const TILE: Partial<Record<ImageKey, [ratio: number, position: string]>> = {
+  "shoot-golden-3": [1.12, "50% 92%"],
+  "shoot-golden-8": [1.3, "50% 90%"],
+  "couple-golden-field": [1.15, "50% 85%"],
+  "shoot-lake-10": [1.2, "50% 0%"],
+  "shoot-lake-13": [1.05, "50% 35%"],
+  "shoot-lake-9": [1.05, "50% 15%"],
+  "shoot-sea-17": [1.05, "50% 85%"],
+  "shoot-sea-21": [1.05, "50% 35%"],
+};
+const ratio = (key: ImageKey) => TILE[key]?.[0] ?? Math.min(1.5, img(key).height / img(key).width);
+
+/** Deal photos into columns so the columns end as level as possible (sections are small enough to try every way). */
+function deal(keys: ImageKey[], count: number): number[][] {
+  let best: number[] = [];
+  let bestGap = Infinity;
+  const pick: number[] = [];
+  const heights = Array<number>(count).fill(0);
+  const go = (i: number) => {
+    if (i === keys.length) {
+      const gap = Math.max(...heights) - Math.min(...heights);
+      if (gap < bestGap - 1e-9) [best, bestGap] = [[...pick], gap];
+      return;
+    }
+    // columns are alike, so never skip past the first empty one
+    const columns = Math.min(count, (i ? Math.max(...pick.slice(0, i)) : -1) + 2);
+    for (let c = 0; c < columns; c++) {
+      const h = ratio(keys[i]) + 0.04;
+      pick[i] = c;
+      heights[c] += h;
+      go(i + 1);
+      heights[c] -= h;
+    }
+  };
+  go(0);
+  return Array.from({ length: count }, (_, c) => best.flatMap((b, i) => (b === c ? [i] : [])));
+}
+
+function Tile({ image, onOpen, sizes }: { image: ImageKey; onOpen: () => void; sizes: string }) {
+  const im = img(image);
   return (
-    <motion.figure
-      layout
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
-      className="mb-6 break-inside-avoid"
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-label={`Open photo: ${im.alt}`}
+      style={{ aspectRatio: `1 / ${ratio(image)}` }}
+      className="group relative block w-full grow overflow-hidden rounded-xl bg-ivory-deep shadow-[0_10px_24px_-16px_rgba(48,32,24,.6)] sm:rounded-2xl"
     >
-      <button type="button" onClick={onOpen} className="group relative block w-full text-left" aria-label={`Open photo: ${im.alt}`}>
-        {/* painted mat with a gold hairline and corner jewels */}
-        <div className="relative bg-ivory-deep p-2.5 shadow-[0_1px_0_var(--color-gold-soft),0_14px_30px_-22px_rgba(48,32,24,.6)] sm:p-3">
-          <div className="relative overflow-hidden" style={jharokha ? { clipPath: "url(#clip-jharokha)" } : undefined}>
-            <Image
-              src={im.src}
-              alt={im.alt}
-              width={im.width}
-              height={im.height}
-              sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 360px"
-              className="h-auto w-full transition-transform duration-[1.1s] ease-out group-hover:scale-[1.04]"
-            />
-            <div className="absolute inset-0 bg-umber/0 transition-colors duration-500 group-hover:bg-umber/15" />
-          </div>
-          <div className="pointer-events-none absolute inset-1.5 border border-gold/50" />
-          {["left-0.5 top-0.5", "right-0.5 top-0.5", "bottom-0.5 left-0.5", "bottom-0.5 right-0.5"].map((p) => (
-            <span key={p} className={`pointer-events-none absolute ${p} size-2 rotate-45 bg-gold/80`} />
-          ))}
+      <Image
+        src={im.src}
+        alt={im.alt}
+        fill
+        sizes={sizes}
+        style={{ objectPosition: TILE[image]?.[1] }}
+        className="object-cover transition-transform duration-[1.1s] ease-out group-hover:scale-[1.04]"
+      />
+      <span className="absolute inset-x-0 bottom-0 hidden bg-linear-to-t from-umber/80 to-transparent px-4 pb-3 pt-10 text-left text-sm leading-snug text-ivory opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 sm:block">
+        {im.alt}
+      </span>
+    </button>
+  );
+}
+
+/** A pinboard: columns of uneven tiles that finish level. Shorter columns stretch their tiles a touch to close the last gap. */
+function Pinboard({ keys, columns, onOpen, className }: { keys: ImageKey[]; columns: number; onOpen: (i: number) => void; className: string }) {
+  // three photos can't fill two columns evenly, so the first one spans both
+  const lead = columns === 2 && keys.length === 3 ? 1 : 0;
+  const board = useMemo(() => deal(keys.slice(lead), columns), [keys, columns, lead]);
+  const width = columns === 2 ? "48vw" : `(max-width: 1152px) ${Math.round(96 / columns)}vw, ${Math.round(1104 / columns)}px`;
+  return (
+    <div className={className}>
+      {lead > 0 && (
+        <div className="mb-2.5 flex">
+          <Tile image={keys[0]} onOpen={() => onOpen(0)} sizes="94vw" />
         </div>
-        <figcaption className="mt-2 px-1 text-sm leading-snug text-ink/60 opacity-80 transition-opacity group-hover:opacity-100">{im.alt}</figcaption>
-      </button>
-    </motion.figure>
+      )}
+      <div className="flex gap-2.5 sm:gap-4">
+        {board.map((column, c) => (
+          <div key={c} className="flex min-w-0 flex-1 flex-col gap-2.5 sm:gap-4">
+            {column.map((i) => (
+              <Tile key={keys[i + lead]} image={keys[i + lead]} onOpen={() => onOpen(i + lead)} sizes={width} />
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -193,7 +249,7 @@ export default function Gallery() {
       </div>
 
       <p className="mx-auto mt-6 max-w-xl text-center text-sm text-ink/55">
-        These are placeholder photographs of Rajasthan. Harshita and Rohit’s own photographs will be added here.
+        From “Our Story” onwards, the photographs of Rajasthan are placeholders until the functions have been photographed.
       </p>
 
       {visible.map((s) => {
@@ -209,13 +265,8 @@ export default function Gallery() {
               </h2>
               <span className="h-px flex-1 bg-gold/50" />
             </div>
-            <div className="columns-1 gap-6 sm:columns-2 lg:columns-3">
-              <AnimatePresence>
-                {s.images.map((key, i) => (
-                  <Frame key={key} item={{ key, section: s.name }} index={start + i} onOpen={() => setOpen(start + i)} />
-                ))}
-              </AnimatePresence>
-            </div>
+            <Pinboard keys={s.images} columns={2} onOpen={(i) => setOpen(start + i)} className="sm:hidden" />
+            <Pinboard keys={s.images} columns={s.images.length === 4 ? 4 : 3} onOpen={(i) => setOpen(start + i)} className="hidden sm:block" />
           </section>
         );
       })}

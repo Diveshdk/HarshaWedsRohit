@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { preview } from "@/lib/meta";
 import PageHero from "@/components/PageHero";
 import { ArchPhoto } from "@/components/frames";
 import { Divider, Ph } from "@/components/ornaments";
@@ -6,7 +7,7 @@ import Reveal from "@/components/Reveal";
 import { dressCodesFor } from "@/content/wedding";
 import { getSide, type SideProps } from "@/lib/side";
 
-export const metadata: Metadata = { title: "Dress Code" };
+export const metadata: Metadata = { title: "Dress Code", ...preview("dress-code") };
 
 /** A folded fabric swatch with bandhani dots — the palette, as cloth. */
 function Swatch({ name, hex }: { name: string; hex: string }) {

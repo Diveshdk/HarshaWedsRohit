@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { preview } from "@/lib/meta";
 import PageHero from "@/components/PageHero";
 import Gallery from "./Gallery";
 
-export const metadata: Metadata = { title: "Gallery" };
+export const metadata: Metadata = { title: "Gallery", ...preview("gallery") };
 
 export default function GalleryPage() {
   return (

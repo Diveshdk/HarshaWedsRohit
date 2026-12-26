@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { preview } from "@/lib/meta";
 import PageHero from "@/components/PageHero";
 import ActionLink, { mapsUrl } from "@/components/ActionLink";
 import { CardFrame, Divider, Lotus, Ph } from "@/components/ornaments";
@@ -6,7 +7,7 @@ import Reveal from "@/components/Reveal";
 import { contactsFor, venue } from "@/content/wedding";
 import { getSide, type SideProps } from "@/lib/side";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata: Metadata = { title: "Contact", ...preview("contact") };
 
 const digits = (v: string) => v.replace(/[^\d+]/g, "");
 

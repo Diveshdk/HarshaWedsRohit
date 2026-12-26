@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { preview } from "@/lib/meta";
 import Image from "next/image";
 import PageHero from "@/components/PageHero";
 import { images } from "@/content/images";
 
-export const metadata: Metadata = { title: "Photo credits", robots: { index: false } };
+export const metadata: Metadata = { title: "Photo credits", robots: { index: false }, ...preview("credits") };
 
 export default function CreditsPage() {
   const list = Object.entries(images).filter(([, im]) => im.placeholder && im.credit);

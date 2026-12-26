@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { preview } from "@/lib/meta";
 import PageHero from "@/components/PageHero";
 import { PortraitFrame } from "@/components/frames";
 import { CardFrame, Divider, Lotus, Toran } from "@/components/ornaments";
 import Reveal from "@/components/Reveal";
 import { families } from "@/content/wedding";
 
-export const metadata: Metadata = { title: "The Royal Court — Our Families" };
+export const metadata: Metadata = { title: "The Royal Court — Our Families", ...preview("royal-court") };
 
 export default function RoyalCourtPage() {
   return (

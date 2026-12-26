@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { preview } from "@/lib/meta";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import { faqsFor } from "@/content/wedding";
 import { getSide, type SideProps } from "@/lib/side";
 import Accordion from "./Accordion";
 
-export const metadata: Metadata = { title: "FAQ" };
+export const metadata: Metadata = { title: "FAQ", ...preview("faq") };
 
 export default async function FaqPage({ params }: SideProps) {
   const side = await getSide(params);

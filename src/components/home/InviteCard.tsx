@@ -4,7 +4,7 @@ import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { couple, hasRsvp, venue, wedding, type GuestSide } from "@/content/wedding";
-import { photoSrc } from "@/content/couple";
+import { shootSrc } from "@/content/shoots";
 import { cuspedArchPath } from "@/lib/arch";
 import { Divider, Ph, Toran } from "../ornaments";
 import Reveal from "../Reveal";
@@ -14,9 +14,9 @@ export default function InviteCard({ side }: { side: GuestSide }) {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  // the photo slides slowly inside its arch as the page moves
-  const y = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["-7%", "7%"]);
-  const photo = photoSrc("meadow");
+  // the photo slides slightly inside its arch as the page moves (only a little: his hair is close to the top edge)
+  const y = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["0%", "-3%"]);
+  const photo = shootSrc("shoot-lake-15");
   const rsvp = hasRsvp(side);
 
   return (
@@ -41,7 +41,7 @@ export default function InviteCard({ side }: { side: GuestSide }) {
                   decoding="async"
                   draggable={false}
                   style={{ y }}
-                  className="absolute inset-x-0 -top-[8%] h-[116%] w-full object-cover object-[50%_40%] will-change-transform"
+                  className="absolute inset-x-0 top-0 h-[104%] w-full object-cover object-[50%_0%] will-change-transform"
                 />
               </div>
               <svg viewBox="0 0 1 1" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 size-full" aria-hidden>

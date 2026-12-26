@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { preview } from "@/lib/meta";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import { ArchPhoto } from "@/components/frames";
@@ -7,7 +8,7 @@ import Reveal from "@/components/Reveal";
 import { hasRsvp, travel, venue } from "@/content/wedding";
 import { getSide, type SideProps } from "@/lib/side";
 
-export const metadata: Metadata = { title: "Travel" };
+export const metadata: Metadata = { title: "Travel", ...preview("travel") };
 
 const icon = { className: "h-12 w-12 text-maroon", fill: "none", stroke: "currentColor", strokeWidth: 1.4, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 
