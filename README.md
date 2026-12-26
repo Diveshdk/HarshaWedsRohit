@@ -51,3 +51,4 @@ When no placeholder photos remain, remove `/credits` and the footer note.
 - Portrait phones load a smaller crop of each scene (`*-tall.webp`).
 - With `prefers-reduced-motion`, `/` shows the two doors straight away with no scrolling or animation.
 - Ambience is an optional tanpura-style drone made in the browser. It is off until the guest turns it on.
+# HarshaWedsRohit
