@@ -43,6 +43,9 @@ export const metadata: Metadata = {
   },
   description:
     "You are invited to the wedding of Harshita Kankani and Rohit Bajaj — two families, two traditions, one beautiful beginning.",
+  // link previews (WhatsApp etc.): the photo is opengraph-image.jpg in this folder
+  openGraph: { type: "website", siteName: siteTitle, locale: "en_IN" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

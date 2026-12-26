@@ -28,8 +28,9 @@ export default function GoldenHero() {
       className="relative isolate flex min-h-[100svh] overflow-hidden bg-[linear-gradient(180deg,#fffdf9_0%,#fbf1e1_100%)]"
       aria-label="The invitation"
     >
-      {/* the photograph */}
-      <div className="absolute inset-0 -z-10 overflow-hidden lg:left-auto lg:w-[62%] lg:[mask-image:linear-gradient(90deg,transparent_0%,rgba(0,0,0,.55)_22%,#000_42%)]">
+      {/* the photograph. On phones it starts lower, so the couple (their heads are 54% of the
+          way down it) always stand below the date; its top edge fades into the page's sky */}
+      <div className="absolute inset-x-0 top-[max(7svh,calc(385px-54svh))] -z-10 h-full overflow-hidden max-lg:[mask-image:linear-gradient(180deg,transparent_0%,#000_24%)] short:max-lg:left-[42%] short:max-lg:top-0 short:max-lg:[mask-image:linear-gradient(90deg,transparent_0%,#000_40%)] lg:inset-y-0 lg:left-auto lg:h-auto lg:w-[62%] lg:[mask-image:linear-gradient(90deg,transparent_0%,rgba(0,0,0,.55)_22%,#000_42%)]">
         {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP copies with srcset (scripts/photos/build.mjs) */}
         <img
           src={photo.src}
@@ -41,12 +42,12 @@ export default function GoldenHero() {
           fetchPriority="high"
           decoding="async"
           draggable={false}
-          className="drift size-full origin-[42%_70%] object-cover object-[42%_50%] lg:object-[50%_62%]"
+          className="drift size-full origin-[42%_70%] object-cover object-[42%_50%] short:max-lg:object-[50%_62%] lg:object-[50%_62%]"
         />
         {/* warmth in the sky behind the words (phones), shade under the field — never over their faces */}
         <div className="absolute inset-x-0 top-0 h-[52%] bg-linear-to-b from-[#fff8ec]/90 via-[#fff8ec]/45 to-transparent lg:hidden" />
-        <div className="absolute inset-x-0 bottom-0 h-[16%] bg-linear-to-t from-umber/45 to-transparent" />
       </div>
+      <div className="absolute inset-x-0 bottom-0 -z-10 h-[16%] bg-linear-to-t from-umber/45 to-transparent short:max-lg:hidden lg:left-auto lg:w-[62%] lg:[mask-image:linear-gradient(90deg,transparent_0%,rgba(0,0,0,.55)_22%,#000_42%)]" />
 
       {/* gold specks in the sky */}
       <div className="pointer-events-none absolute inset-x-0 top-0 -z-[5] h-[70%]" aria-hidden>
@@ -61,7 +62,7 @@ export default function GoldenHero() {
       <Petals />
 
       {/* the words */}
-      <div className="relative mx-auto flex w-full max-w-[1400px] flex-col items-center px-5 pb-28 pt-[calc(var(--nav-h)+4svh)] text-center lg:mx-0 lg:w-[46%] lg:max-w-none lg:justify-center lg:self-stretch lg:px-12 lg:pb-16 xl:px-20 short:pb-16">
+      <div className="relative mx-auto flex w-full max-w-[1400px] flex-col items-center px-5 pb-28 pt-[calc(var(--nav-h)+2.5svh)] text-center lg:mx-0 lg:w-[46%] lg:max-w-none lg:justify-center lg:self-stretch lg:px-12 lg:pb-16 xl:px-20 short:pb-16 short:max-lg:mx-0 short:max-lg:w-[56%] short:max-lg:px-3 short:max-lg:pb-6">
         <p className="rise font-deva text-[clamp(0.85rem,1.9svh,1.05rem)] text-terracotta" style={at(0.3)}>
           {INVOCATION}
         </p>
@@ -69,14 +70,14 @@ export default function GoldenHero() {
           शुभ विवाह
         </p>
         <h1 className="mt-[1.4svh] font-display font-semibold leading-[0.92] text-maroon">
-          <span className="rise block text-[clamp(3.3rem,min(15vw,10.5svh),7.6rem)]" style={at(0.65)}>
+          <span className="rise block text-[clamp(2.7rem,min(15vw,9svh),7.6rem)] lg:text-[clamp(3.3rem,min(15vw,10.5svh),7.6rem)]" style={at(0.65)}>
             <span className="shine">{couple.bride.first}</span>
           </span>
           <span className="rise -my-[0.6svh] block font-script text-[clamp(2.6rem,min(11vw,8svh),5.2rem)] font-normal leading-none text-gold" style={at(0.85)}>
             <span aria-hidden>&amp;</span>
             <span className="sr-only">and</span>
           </span>
-          <span className="rise block text-[clamp(3.3rem,min(15vw,10.5svh),7.6rem)]" style={at(1.0)}>
+          <span className="rise block text-[clamp(2.7rem,min(15vw,9svh),7.6rem)] lg:text-[clamp(3.3rem,min(15vw,10.5svh),7.6rem)]" style={at(1.0)}>
             <span className="shine" style={{ animationDelay: "1.5s" }}>
               {couple.groom.first}
             </span>
@@ -85,12 +86,10 @@ export default function GoldenHero() {
         <p className="rise mt-[2svh] font-display text-[clamp(1.1rem,2.6svh,1.5rem)] italic text-ink/85" style={at(1.25)}>
           are getting married
         </p>
-        <div className="rise mt-[2svh] flex items-center gap-3 text-[clamp(0.72rem,1.6svh,0.85rem)] font-semibold uppercase tracking-[0.28em] text-maroon/85" style={at(1.45)}>
+        <div className="rise mt-[2svh] flex items-center gap-3 text-[clamp(0.72rem,1.6svh,0.85rem)] font-semibold uppercase tracking-[0.16em] text-maroon sm:tracking-[0.28em]" style={at(1.45)}>
           <span className="hidden h-px w-12 bg-gold sm:block" aria-hidden />
           <span>
-            <span className="block sm:inline">{wedding.dateRange}</span>
-            <span className="hidden sm:inline"> · </span>
-            <span className="mt-1 block sm:mt-0 sm:inline">{wedding.city}</span>
+            <span className="inline-block">{wedding.dateRange}</span> · <span className="inline-block">{wedding.city}</span>
           </span>
           <span className="hidden h-px w-12 bg-gold sm:block" aria-hidden />
         </div>
@@ -99,7 +98,7 @@ export default function GoldenHero() {
       {/* open the invitation */}
       <a
         href="#invitation"
-        className="rise absolute inset-x-0 bottom-[max(1.25rem,3svh)] mx-auto flex w-fit flex-col items-center gap-1 text-[0.7rem] font-semibold uppercase tracking-[0.3em] text-ivory [text-shadow:0_1px_6px_rgba(48,32,24,.8)] lg:left-[5%] lg:right-auto lg:w-[38%] lg:text-maroon lg:[text-shadow:none]"
+        className="rise short:max-lg:hidden absolute inset-x-0 bottom-[max(1.25rem,3svh)] mx-auto flex w-fit flex-col items-center gap-1 text-[0.7rem] font-semibold uppercase tracking-[0.3em] text-ivory [text-shadow:0_1px_6px_rgba(48,32,24,.8)] lg:left-[5%] lg:right-auto lg:w-[38%] lg:text-maroon lg:[text-shadow:none]"
         style={at(2)}
       >
         Open the invitation
