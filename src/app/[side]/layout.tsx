@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import AskAssistant from "@/components/AskAssistant";
 import Footer from "@/components/Footer";
 import Nav from "@/components/Nav";
 import { guestSides } from "@/content/wedding";
@@ -16,6 +17,8 @@ export default async function SideLayout({ params, children }: SideProps & { chi
       <Nav side={side} />
       <main id="main">{children}</main>
       <Footer side={side} />
+      {/* shown only once the AI key is set (read at build time) */}
+      {process.env.GEMINI_API_KEY && <AskAssistant side={side} />}
     </>
   );
 }
