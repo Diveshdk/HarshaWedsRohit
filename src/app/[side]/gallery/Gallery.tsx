@@ -6,8 +6,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { img, type ImageKey } from "@/content/images";
 import { shoots } from "@/content/shoots";
 
-/* The first sections hold real photos of the couple, one per shoot; the rest are placeholders to replace (see content/images.ts). */
-const SECTIONS: { name: string; hindi: string; images: ImageKey[] }[] = [
+/* The first sections hold real photos of the couple, one per shoot. The rest still have stock photos, which are hidden:
+   a section appears by itself once its photos are replaced with real ones (see content/images.ts). */
+const ALL_SECTIONS: { name: string; hindi: string; images: ImageKey[] }[] = [
   ...shoots.map((s) => ({
     name: s.name,
     hindi: s.hindi,
@@ -27,6 +28,8 @@ const SECTIONS: { name: string; hindi: string; images: ImageKey[] }[] = [
     images: ["hawa-mahal", "amer-courtyard", "mehrangarh", "jaisalmer-fort", "udaipur-city-palace", "thar-sunset", "mehrangarh-gate", "jharokha-mehrangarh"],
   },
 ];
+
+const SECTIONS = ALL_SECTIONS.map((s) => ({ ...s, images: s.images.filter((key) => !img(key).placeholder) })).filter((s) => s.images.length);
 
 type Item = { key: ImageKey; section: string };
 
@@ -247,10 +250,6 @@ export default function Gallery() {
           </button>
         ))}
       </div>
-
-      <p className="mx-auto mt-6 max-w-xl text-center text-sm text-ink/55">
-        From “Our Story” onwards, the photographs of Rajasthan are placeholders until the functions have been photographed.
-      </p>
 
       {visible.map((s) => {
         const start = running;
