@@ -12,7 +12,14 @@ export default function AskAssistant({ side }: { side: GuestSide }) {
   const [messages, setMessages] = useState<Msg[]>([]);
   const [text, setText] = useState("");
   const [waiting, setWaiting] = useState(false);
+  const [hint, setHint] = useState(true);
   const end = useRef<HTMLDivElement>(null);
+
+  /* the invitation to ask: shown once when the site opens, for 5 seconds */
+  useEffect(() => {
+    const t = setTimeout(() => setHint(false), 5000);
+    return () => clearTimeout(t);
+  }, []);
 
   useEffect(() => {
     end.current?.scrollIntoView({ block: "nearest" });
@@ -37,15 +44,26 @@ export default function AskAssistant({ side }: { side: GuestSide }) {
 
   if (!open)
     return (
-      <button type="button" onClick={() => setOpen(true)} aria-label="Ask about the wedding"
-        className="fixed bottom-4 left-3 z-40 flex size-12 items-center justify-center rounded-full border border-gold bg-maroon text-sm font-semibold text-ivory shadow-lg">
-        Ask
-      </button>
+      /* sits above the hero's ambience button, which holds the very corner */
+      <div className="fixed bottom-20 right-3 z-40 flex items-center gap-3">
+        {hint && (
+          <div className="rise flex max-w-[calc(100vw-6.5rem)] items-center border border-gold bg-ivory text-sm text-maroon shadow-lg">
+            <button type="button" onClick={() => { setHint(false); setOpen(true); }} className="py-2 pl-3 text-left">
+              Ask any question about the wedding
+            </button>
+            <button type="button" onClick={() => setHint(false)} aria-label="Dismiss message" className="px-3 py-2 text-xl leading-none">×</button>
+          </div>
+        )}
+        <button type="button" onClick={() => { setHint(false); setOpen(true); }} aria-label="Ask about the wedding"
+          className="ask-glow flex size-14 shrink-0 items-center justify-center rounded-full border border-gold bg-maroon text-sm font-semibold text-ivory">
+          Ask
+        </button>
+      </div>
     );
 
   return (
     <div role="dialog" aria-label="Ask about the wedding" onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
-      className="fixed inset-x-3 bottom-3 z-[60] flex max-h-[75svh] flex-col border border-gold bg-ivory shadow-2xl sm:right-auto sm:w-96">
+      className="fixed inset-x-3 bottom-3 z-[60] flex max-h-[75svh] flex-col border border-gold bg-ivory shadow-2xl sm:left-auto sm:w-96">
       <div className="flex items-center justify-between bg-maroon px-4 py-2.5 text-ivory">
         <p className="font-display text-xl">Ask about the wedding</p>
         <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="px-2 text-2xl leading-none">×</button>
