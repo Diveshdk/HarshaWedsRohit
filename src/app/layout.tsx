@@ -6,6 +6,7 @@ import { ArchDefs } from "@/components/ornaments";
 import VisitCounter from "@/components/VisitCounter";
 import { siteTitle } from "@/content/wedding";
 import { preview } from "@/lib/meta";
+import { Analytics } from "@vercel/analytics/next";
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <ArchDefs />
         <VisitCounter />
         {children}
+        <Analytics />
       </body>
     </html>
   );
