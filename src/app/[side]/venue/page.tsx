@@ -40,18 +40,6 @@ export default async function VenuePage({ params }: SideProps) {
           />
         </Reveal>
 
-        {/* shown at a modest size: the file is small and would blur if stretched */}
-        <Reveal className="mx-auto mb-10 w-full max-w-[240px]">
-          <Image
-            src="/images/venue/entrance.jpg"
-            alt="A wedding entrance draped in fairy lights and framed with flowers"
-            width={168}
-            height={299}
-            unoptimized
-            className="h-auto w-full border border-gold/60 p-2"
-          />
-        </Reveal>
-
         {/* address card */}
         <Reveal className="mx-auto max-w-2xl">
           <CardFrame className="bg-ivory-deep/70 px-6 py-10 text-center sm:px-12">

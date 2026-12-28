@@ -73,7 +73,7 @@ const alts = {
 } as const;
 
 type CoupleKey = `couple-${CouplePhoto}`;
-export type ImageKey = keyof typeof alts | CoupleKey | ShootKey;
+export type ImageKey = keyof typeof alts | CoupleKey | ShootKey | "schedule-gate";
 
 type CreditEntry = Credit & { width: number; height: number };
 const creditMap = credits as Record<string, CreditEntry>;
@@ -109,7 +109,16 @@ const shoot = Object.fromEntries(
   shoots.flatMap((s) => s.photos.map(({ key, src, width, height, alt }) => [key, { src, width, height, alt, placeholder: false } satisfies SiteImage])),
 ) as Record<ShootKey, SiteImage>;
 
-export const images: Record<ImageKey, SiteImage> = { ...placeholders, ...couple, ...shoot };
+/** shared by the family; the cover of the Schedule door */
+const gate: SiteImage = {
+  src: "/images/venue/entrance.jpg",
+  width: 168,
+  height: 299,
+  alt: "A wedding entrance draped in fairy lights and framed with flowers",
+  placeholder: false,
+};
+
+export const images: Record<ImageKey, SiteImage> = { ...placeholders, ...couple, ...shoot, "schedule-gate": gate };
 
 const focus: Partial<Record<ImageKey, string>> = {
   "shoot-golden-3": "50% 65%",
