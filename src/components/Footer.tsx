@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { navLinks } from "@/content/routes";
 import { couple, doors, hasRsvp, siteTitle, wedding, type GuestSide } from "@/content/wedding";
-import { Divider, Ph, Toran } from "./ornaments";
+import { Divider, Lock, Ph, Toran } from "./ornaments";
 import VisitCounter from "./VisitCounter";
 
 export default function Footer({ side }: { side: GuestSide }) {
@@ -24,9 +24,17 @@ export default function Footer({ side }: { side: GuestSide }) {
         <ul className="mt-10 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[0.7rem] uppercase tracking-[0.2em]">
           {navLinks.map((l) => (
             <li key={l.href}>
-              <Link href={to(l.href)} className="hover:text-gold-soft">
-                {l.label}
-              </Link>
+              {l.locked ? (
+                <span aria-disabled="true" className="inline-flex cursor-not-allowed items-center gap-1 text-ivory/40">
+                  {l.label}
+                  <Lock className="size-3" />
+                  <span className="sr-only">(locked)</span>
+                </span>
+              ) : (
+                <Link href={to(l.href)} className="hover:text-gold-soft">
+                  {l.label}
+                </Link>
+              )}
             </li>
           ))}
           {hasRsvp(side) && (

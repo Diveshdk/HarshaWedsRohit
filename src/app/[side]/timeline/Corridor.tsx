@@ -41,7 +41,7 @@ function Room({ m, i, side }: { m: Milestone; i: number; side: GuestSide }) {
         <div className={`relative mx-auto aspect-[4/3] w-full max-w-[520px] ${right ? "lg:order-2" : ""}`}>
           <div className="absolute inset-0 bg-sandstone" style={{ clipPath: "url(#clip-cusped-low)" }} />
           <div className="absolute inset-[8px] overflow-hidden bg-umber" style={{ clipPath: "url(#clip-cusped-low)" }}>
-            <Image src={im.src} alt={im.alt} fill sizes="(max-width: 1024px) 90vw, 520px" className="object-cover" />
+            <Image src={im.src} alt={im.alt} fill sizes="(max-width: 1024px) 90vw, 520px" className="object-cover" style={{ objectPosition: im.focus }} />
             {(["left", "right"] as const).map((leaf) => (
               <motion.div
                 key={leaf}

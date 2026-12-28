@@ -4,7 +4,9 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import ActionLink, { mapsUrl } from "@/components/ActionLink";
 import CalendarButton from "@/components/CalendarButton";
-import { daysBySide, eventsFor, sideLabel } from "@/content/wedding";
+import { ArchPhoto } from "@/components/frames";
+import { isLocked } from "@/content/routes";
+import { daysBySide, eventImages, eventsFor, sideLabel } from "@/content/wedding";
 import { getSide, type SideProps } from "@/lib/side";
 
 export const metadata: Metadata = { title: "Schedule", ...preview("schedule") };
@@ -64,6 +66,7 @@ export default async function SchedulePage({ params }: SideProps) {
                     <div>
                       <p className="whitespace-nowrap font-display text-[1.7rem] font-semibold leading-tight text-maroon">{e.time}</p>
                       {e.timeNote && <p className="mt-1 text-sm font-medium leading-snug text-terracotta">{e.timeNote}</p>}
+                      <ArchPhoto image={eventImages[e.slug]} shape="cusped-low" className="mt-4 aspect-[4/5] w-full max-w-[220px] md:max-w-none" sizes="(max-width: 768px) 220px, 180px" />
                     </div>
                     <div>
                       <h3 className="text-[1.7rem]">{e.name}</h3>
@@ -78,10 +81,15 @@ export default async function SchedulePage({ params }: SideProps) {
                           <>
                             <dt className="font-semibold text-maroon">Wear</dt>
                             <dd>
-                              {e.dressCode}{" "}
-                              <Link href={`/${side}/dress-code`} className="text-terracotta underline decoration-gold underline-offset-2">
-                                guide
-                              </Link>
+                              {e.dressCode}
+                              {!isLocked("/dress-code") && (
+                                <>
+                                  {" "}
+                                  <Link href={`/${side}/dress-code`} className="text-terracotta underline decoration-gold underline-offset-2">
+                                    guide
+                                  </Link>
+                                </>
+                              )}
                             </dd>
                           </>
                         )}

@@ -32,6 +32,8 @@ export type SiteImage = {
   height: number;
   alt: string;
   placeholder: boolean;
+  /** CSS object-position, so faces stay in frame when the photo is cropped */
+  focus?: string;
   credit?: Credit;
 };
 
@@ -109,4 +111,13 @@ const shoot = Object.fromEntries(
 
 export const images: Record<ImageKey, SiteImage> = { ...placeholders, ...couple, ...shoot };
 
-export const img = (key: ImageKey) => images[key];
+const focus: Partial<Record<ImageKey, string>> = {
+  "shoot-golden-3": "50% 65%",
+  "shoot-lake-10": "50% 10%",
+  "shoot-lake-14": "50% 25%",
+  "shoot-sea-16": "50% 45%",
+  "couple-piggyback": "50% 25%",
+  "couple-meadow": "50% 55%",
+};
+
+export const img = (key: ImageKey): SiteImage => ({ ...images[key], focus: focus[key] });

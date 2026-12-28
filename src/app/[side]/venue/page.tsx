@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { preview } from "@/lib/meta";
 import PageHero from "@/components/PageHero";
-import { ArchPhoto } from "@/components/frames";
 import { CardFrame, Divider, Ph } from "@/components/ornaments";
 import ActionLink, { mapsUrl } from "@/components/ActionLink";
 import Reveal from "@/components/Reveal";
@@ -28,18 +27,8 @@ export default async function VenuePage({ params }: SideProps) {
       <PageHero hindi="स्थान" title="The Palace" kicker="Where we gather" />
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* the arcade of venue photographs */}
-        <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-          {venue.gallery.map((k, i) => (
-            <Reveal key={k} delay={i * 0.08}>
-              <ArchPhoto image={k} className="aspect-[3/4] w-full" sizes="(max-width: 1024px) 45vw, 280px" priority={i < 2} />
-            </Reveal>
-          ))}
-        </div>
-        <p className="mt-3 text-center text-xs text-ink/50">Placeholder photographs of Rajasthani palaces — venue photographs to follow.</p>
-
         {/* address card */}
-        <Reveal className="mx-auto mt-16 max-w-2xl">
+        <Reveal className="mx-auto max-w-2xl">
           <CardFrame className="bg-ivory-deep/70 px-6 py-10 text-center sm:px-12">
             <p className="eyebrow">The venue</p>
             <h2 className="mt-3 text-4xl sm:text-5xl">

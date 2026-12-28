@@ -70,7 +70,6 @@ export const venue = {
   directions:
     "[DIRECTIONS FROM THE CITY CENTRE — e.g. main road, turn-off landmark, approximate drive time]",
   landmarks: ["Shri Balaji Mandir, Datala Road — where the baraat sets out from"],
-  gallery: ["city-palace-courtyard", "amer-courtyard", "sheesh-mahal", "mubarak-gate"] as ImageKey[],
 };
 
 /** Whose patrika a function appears on. "both" = celebrated together. */
@@ -346,6 +345,24 @@ export const rsvpFunctions = [
   { slug: "panigrahan", name: "Panigrahan Sanskar · night of 25 Jan, 1 AM" },
 ];
 
+/** One photo per function, shown on both the schedule and the timeline. */
+export const eventImages: Record<string, ImageKey> = {
+  "vinayak-groom": "diya-lamp",
+  ghritpaan: "bandhani",
+  pithi: "haldi",
+  vinayak: "diya-lamp",
+  "mayra-groom": "bandhani-2",
+  mayra: "bandhani-2",
+  sangeet: "shoot-lake-14",
+  carnival: "couple-piggyback",
+  nikasi: "shoot-sea-16",
+  baraat: "shoot-golden-3",
+  varmala: "shoot-lake-10",
+  reception: "diyas",
+  panigrahan: "marigold",
+  vidaai: "lake-palace",
+};
+
 export type Milestone = {
   key: string;
   title: string;
@@ -361,7 +378,7 @@ export type Milestone = {
 };
 
 /** Build a timeline room from an event, with optional overrides. */
-const room = (slug: string, image: ImageKey, extra: Partial<Milestone> = {}): Milestone => {
+const room = (slug: string, extra: Partial<Milestone> = {}): Milestone => {
   const e = events.find((x) => x.slug === slug)!;
   return {
     key: e.slug,
@@ -373,7 +390,7 @@ const room = (slug: string, image: ImageKey, extra: Partial<Milestone> = {}): Mi
     mapQuery: e.place.mapQuery,
     dressCode: e.dressCode,
     description: e.description,
-    image,
+    image: eventImages[e.slug],
     eventSlug: e.slug,
     ...extra,
   };
@@ -403,9 +420,9 @@ const opening: Milestone[] = [
 ];
 
 const finale: Milestone[] = [
-  room("reception", "diyas"),
-  room("panigrahan", "marigold", { time: "1:00 AM — after midnight, early Tuesday 26 January" }),
-  room("vidaai", "lake-palace", {
+  room("reception"),
+  room("panigrahan", { time: "1:00 AM — after midnight, early Tuesday 26 January" }),
+  room("vidaai", {
     key: "forever",
     title: "The Beginning of Forever",
     hindi: "विदाई",
@@ -417,12 +434,12 @@ const finale: Milestone[] = [
 export const milestonesBySide: Record<GuestSide, Milestone[]> = {
   bride: [
     ...opening,
-    room("pithi", "haldi"),
-    room("vinayak", "diya-lamp"),
-    room("mayra", "bandhani-2"),
-    room("sangeet", "kalbelia"),
-    room("carnival", "marigold-2"),
-    room("baraat", "turban", {
+    room("pithi"),
+    room("vinayak"),
+    room("mayra"),
+    room("sangeet"),
+    room("carnival"),
+    room("baraat", {
       title: "Baraat & Varmala",
       hindi: "बारात एवं वरमाला",
       time: "Baraat 5:00 PM · Varmala 5:30 PM",
@@ -432,12 +449,12 @@ export const milestonesBySide: Record<GuestSide, Milestone[]> = {
   ],
   groom: [
     ...opening,
-    room("vinayak-groom", "diya-lamp", { title: "Tilak & Vinayak Sthapana", hindi: "तिलक, विनायक स्थापना" }),
-    room("mayra-groom", "bandhani-2"),
-    room("sangeet", "kalbelia"),
-    room("carnival", "kalbelia-2"),
-    room("nikasi", "turban"),
-    room("baraat", "marigold-2", {
+    room("vinayak-groom", { title: "Tilak & Vinayak Sthapana", hindi: "तिलक, विनायक स्थापना" }),
+    room("mayra-groom"),
+    room("sangeet"),
+    room("carnival"),
+    room("nikasi"),
+    room("baraat", {
       title: "Baraat & Varmala",
       hindi: "बारात एवं वरमाला",
       time: "Baraat 5:00 PM · Varmala 5:30 PM",
@@ -711,7 +728,6 @@ export const faqsFor = (side: GuestSide): Faq[] => {
       a: bride
         ? "Yellow and pastels for the pithi (haldi), jewel tones for the Sangeet, and traditional formal wear for the wedding."
         : "Jewel tones and festive formal wear for the Sangeet, and traditional Indian formal wear for the baraat, varmala, reception and pheras.",
-      link: { href: "/dress-code", label: "See the dress guide" },
     },
     {
       q: "Where are the functions?",

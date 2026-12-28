@@ -43,6 +43,6 @@ export function knowledgeFor(side: GuestSide) {
     ...contactsFor(side).map((c) => known(c.name) && `${c.role}: ${c.name}`),
     hasRsvp(side) ? "\nRSVP: use the RSVP page on this website." : "",
     "\n## Website pages",
-    `/${side}/schedule, /${side}/venue (maps), /${side}/travel, /${side}/dress-code, /${side}/royal-court (families), /${side}/contact (phone numbers)`,
+    `/${side}/schedule, /${side}/venue (maps), /${side}/travel, /${side}/royal-court (families), /${side}/contact (phone numbers)`,
   ]);
 }

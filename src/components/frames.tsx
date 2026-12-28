@@ -51,6 +51,7 @@ export function ArchPhoto({
           sizes={sizes}
           priority={priority}
           className="object-cover"
+          style={{ objectPosition: im.focus }}
           title={im.credit ? `Placeholder photo: ${im.credit.artist} (${im.credit.license})` : undefined}
         />
         {children}

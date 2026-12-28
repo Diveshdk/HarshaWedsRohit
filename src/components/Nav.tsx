@@ -7,7 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { navLinks, rooms } from "@/content/routes";
 import { doors, hasRsvp, siteTitle, type GuestSide } from "@/content/wedding";
 import { cuspedArchPath } from "@/lib/arch";
-import { Lotus, Toran } from "./ornaments";
+import { Lock, Lotus, Toran } from "./ornaments";
 
 function Wordmark({ side, light }: { side: GuestSide; light: boolean }) {
   return (
@@ -69,6 +69,13 @@ export default function Nav({ side }: { side: GuestSide }) {
               const active = l.href === "/" ? atHome : pathname.startsWith(to(l.href));
               return (
                 <li key={l.href}>
+                  {l.locked ? (
+                    <span aria-disabled="true" className="flex cursor-not-allowed items-center gap-1 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-maroon/45">
+                      {l.label}
+                      <Lock className="size-3" />
+                      <span className="sr-only">(locked)</span>
+                    </span>
+                  ) : (
                   <Link
                     href={to(l.href)}
                     aria-current={active ? "page" : undefined}
@@ -79,6 +86,7 @@ export default function Nav({ side }: { side: GuestSide }) {
                     {l.label}
                     {active && <span className="absolute -bottom-0.5 left-1/2 size-1 -translate-x-1/2 rotate-45 bg-gold" />}
                   </Link>
+                  )}
                 </li>
               );
             })}
@@ -144,10 +152,18 @@ export default function Nav({ side }: { side: GuestSide }) {
                 </li>
                 {rooms.map((r, i) => (
                   <motion.li key={r.href} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.035 }}>
-                    <Link href={to(r.href)} className="group block py-1.5">
-                      <span className="font-display text-3xl text-ivory group-hover:text-gold-soft">{r.label}</span>
-                      <span className="ml-2 font-deva text-sm text-gold-soft/70">{r.hindi}</span>
-                    </Link>
+                    {r.locked ? (
+                      <span aria-disabled="true" className="block cursor-not-allowed py-1.5 text-ivory/45">
+                        <span className="font-display text-3xl">{r.label}</span>
+                        <Lock className="ml-2 inline size-4 align-baseline" />
+                        <span className="sr-only">(locked)</span>
+                      </span>
+                    ) : (
+                      <Link href={to(r.href)} className="group block py-1.5">
+                        <span className="font-display text-3xl text-ivory group-hover:text-gold-soft">{r.label}</span>
+                        <span className="ml-2 font-deva text-sm text-gold-soft/70">{r.hindi}</span>
+                      </Link>
+                    )}
                   </motion.li>
                 ))}
               </ul>

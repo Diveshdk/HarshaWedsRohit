@@ -4,15 +4,18 @@ import { rooms } from "@/content/routes";
 import { hasRsvp, type GuestSide } from "@/content/wedding";
 import { img } from "@/content/images";
 import { cuspedArchPath } from "@/lib/arch";
-import { Divider, Lotus, Toran } from "../ornaments";
+import { Divider, Lock, Lotus, Toran } from "../ornaments";
 import Reveal from "../Reveal";
 
 /** A palace doorway: carved leaves stand ajar and swing open on hover/focus. */
 function Doorway({ room, index, side: guest }: { room: (typeof rooms)[number]; index: number; side: GuestSide }) {
-  const im = img(room.image);
+  const im = room.image ? img(room.image) : null;
+  const locked = room.locked;
+  // a locked door is not a link, and its leaves stay shut
+  const Frame = locked ? "div" : Link;
   return (
     <Reveal delay={(index % 4) * 0.08}>
-      <Link href={`/${guest}${room.href}`} className="group block text-center outline-none">
+      <Frame href={`/${guest}${room.href}`} aria-disabled={locked || undefined} className={`group block text-center outline-none ${locked ? "cursor-not-allowed" : ""}`}>
         <div className="relative mx-auto aspect-[3/4.2] w-full max-w-[260px]">
           {/* stone surround */}
           <div className="absolute inset-0 bg-sandstone" style={{ clipPath: "url(#clip-cusped)" }} />
@@ -20,22 +23,23 @@ function Doorway({ room, index, side: guest }: { room: (typeof rooms)[number]; i
             className="absolute inset-[8px] overflow-hidden bg-umber"
             style={{ clipPath: "url(#clip-cusped)" }}
           >
-            <Image
-              src={im.src}
-              alt=""
-              fill
-              sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 240px"
-              className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105"
-            />
+            {im && (
+              <Image
+                src={im.src}
+                alt=""
+                fill
+                sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 240px"
+                className={`object-cover transition-transform duration-[1.2s] ease-out ${locked ? "" : "group-hover:scale-105"}`}
+                style={{ objectPosition: im.focus }}
+              />
+            )}
             <div className="absolute inset-0 bg-umber/25 transition-opacity duration-700 group-hover:opacity-0" />
             {(["left", "right"] as const).map((side) => (
               <div
                 key={side}
                 className={`absolute inset-y-0 w-1/2 bg-maroon transition-[scale] duration-[900ms] ease-[cubic-bezier(.6,0,.2,1)] ${
-                  side === "left"
-                    ? "left-0 origin-left scale-x-[.5] group-hover:scale-x-[.08] group-focus-visible:scale-x-[.08]"
-                    : "right-0 origin-right scale-x-[.5] group-hover:scale-x-[.08] group-focus-visible:scale-x-[.08]"
-                }`}
+                  side === "left" ? "left-0 origin-left" : "right-0 origin-right"
+                } ${locked ? "" : "scale-x-[.5] group-hover:scale-x-[.08] group-focus-visible:scale-x-[.08]"}`}
               >
                 <div className="absolute inset-0 opacity-50 jali-bg" />
                 <div className="absolute inset-x-[14%] bottom-[8%] top-[34%] border border-gold/60" />
@@ -43,6 +47,11 @@ function Doorway({ room, index, side: guest }: { room: (typeof rooms)[number]; i
                 <span className={`absolute top-1/2 size-2 rounded-full bg-gold ${side === "left" ? "right-2" : "left-2"}`} />
               </div>
             ))}
+            {locked && (
+              <span className="absolute left-1/2 top-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-gold bg-ivory text-maroon">
+                <Lock className="size-7" />
+              </span>
+            )}
           </div>
           <svg viewBox="0 0 1 1" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 size-full" aria-hidden>
             <path d={cuspedArchPath(1, 1, 0.36, 4)} fill="none" stroke="var(--color-gold)" strokeWidth="1.25" vectorEffect="non-scaling-stroke" />
@@ -55,9 +64,9 @@ function Doorway({ room, index, side: guest }: { room: (typeof rooms)[number]; i
           <div className="mt-0.5 font-display text-2xl font-semibold uppercase tracking-[0.08em] text-maroon transition-colors group-hover:text-terracotta">
             {room.label}
           </div>
-          <div className="mt-1 text-sm text-ink/65">{room.line}</div>
+          <div className="mt-1 text-sm text-ink/65">{locked ? "Locked" : room.line}</div>
         </div>
-      </Link>
+      </Frame>
     </Reveal>
   );
 }
@@ -74,7 +83,7 @@ export default function PalaceDoors({ side }: { side: GuestSide }) {
           <h2 className="mt-1 text-5xl uppercase tracking-[0.08em] sm:text-6xl">The Palace</h2>
           <Divider className="mt-6" />
           <p className="mx-auto mt-6 max-w-xl text-ink/75">
-            Every room holds a part of the celebration. Step through any door — the story, the schedule, the families, and everything
+            Every room holds a part of the celebration. Step through any open door — the schedule, the families, and everything
             you need for your journey to the wedding.
           </p>
         </Reveal>
