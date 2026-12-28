@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { preview } from "@/lib/meta";
 import PageHero from "@/components/PageHero";
 import { CardFrame, Divider, Ph } from "@/components/ornaments";
@@ -27,6 +28,30 @@ export default async function VenuePage({ params }: SideProps) {
       <PageHero hindi="स्थान" title="The Palace" kicker="Where we gather" />
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <Reveal className="mx-auto mb-10 max-w-4xl">
+          <Image
+            src="/images/venue/stage.jpg"
+            alt="A wedding stage with white flower arches, chandeliers and a white sofa"
+            width={1360}
+            height={765}
+            sizes="(max-width: 896px) 100vw, 896px"
+            priority
+            className="h-auto w-full border border-gold/60 p-2"
+          />
+        </Reveal>
+
+        {/* shown at a modest size: the file is small and would blur if stretched */}
+        <Reveal className="mx-auto mb-10 w-full max-w-[240px]">
+          <Image
+            src="/images/venue/entrance.jpg"
+            alt="A wedding entrance draped in fairy lights and framed with flowers"
+            width={168}
+            height={299}
+            unoptimized
+            className="h-auto w-full border border-gold/60 p-2"
+          />
+        </Reveal>
+
         {/* address card */}
         <Reveal className="mx-auto max-w-2xl">
           <CardFrame className="bg-ivory-deep/70 px-6 py-10 text-center sm:px-12">
