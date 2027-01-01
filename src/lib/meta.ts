@@ -12,7 +12,8 @@ export const preview = (page: Preview): Pick<Metadata, "openGraph" | "twitter"> 
     type: "website",
     siteName: siteTitle,
     locale: "en_IN",
-    images: [{ url: `/images/previews/${page}.jpg`, width: 1200, height: 630, type: "image/jpeg", alt: "Harshita and Rohit" }],
+    // "?v=2" makes WhatsApp fetch the changed entrance photo, not its saved copy
+    images: [{ url: `/images/previews/${page}.jpg${page === "entrance" ? "?v=2" : ""}`, width: 1200, height: 630, type: "image/jpeg", alt: "Harshita and Rohit" }],
   },
   twitter: { card: "summary_large_image" },
 });

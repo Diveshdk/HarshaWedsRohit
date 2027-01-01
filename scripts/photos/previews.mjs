@@ -6,7 +6,7 @@ import { mkdirSync } from "node:fs";
 
 // page, original in /photos-original, where the wide crop starts (fraction of the photo's height)
 const PREVIEWS = [
-  ["entrance", "shoots/8.jpg", 0.38],
+  ["entrance", "shoots/16.jpg", 0.26],
   ["home", "shoots/3.jpg", 0.28],
   ["story", "shoots/7.jpg", 0.26],
   ["timeline", "golden-field.jpg", 0.47],
