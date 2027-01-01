@@ -18,6 +18,7 @@
 import credits from "./image-credits.json";
 import { couplePhotos, type CouplePhoto } from "./couple";
 import { shoots, type ShootKey } from "./shoots";
+import { eventPhotos, type EventPhotoKey } from "./event-photos";
 
 export type Credit = {
   title: string;
@@ -73,7 +74,7 @@ const alts = {
 } as const;
 
 type CoupleKey = `couple-${CouplePhoto}`;
-export type ImageKey = keyof typeof alts | CoupleKey | ShootKey | "schedule-gate";
+export type ImageKey = keyof typeof alts | CoupleKey | ShootKey | "schedule-gate" | EventPhotoKey;
 
 type CreditEntry = Credit & { width: number; height: number };
 const creditMap = credits as Record<string, CreditEntry>;
@@ -118,7 +119,14 @@ const gate: SiteImage = {
   placeholder: false,
 };
 
-export const images: Record<ImageKey, SiteImage> = { ...placeholders, ...couple, ...shoot, "schedule-gate": gate };
+const event = Object.fromEntries(
+  Object.entries(eventPhotos).map(([slug, [width, height, , alt]]) => [
+    `event-${slug}`,
+    { src: `/images/events/${slug}.jpg`, width, height, alt, placeholder: false } satisfies SiteImage,
+  ]),
+) as Record<EventPhotoKey, SiteImage>;
+
+export const images: Record<ImageKey, SiteImage> = { ...placeholders, ...couple, ...shoot, ...event, "schedule-gate": gate };
 
 const focus: Partial<Record<ImageKey, string>> = {
   "shoot-golden-3": "50% 65%",
@@ -127,6 +135,7 @@ const focus: Partial<Record<ImageKey, string>> = {
   "shoot-sea-16": "50% 45%",
   "couple-piggyback": "50% 25%",
   "couple-meadow": "50% 55%",
+  ...Object.fromEntries(Object.entries(eventPhotos).map(([slug, p]) => [`event-${slug}`, p[2]])),
 };
 
 export const img = (key: ImageKey): SiteImage => ({ ...images[key], focus: focus[key] });

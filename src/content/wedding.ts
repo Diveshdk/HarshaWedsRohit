@@ -59,6 +59,12 @@ export const places = {
     address: "Datala Road, Chandrapur, Maharashtra",
     mapQuery: "Balaji Mandir, Datala Road, Chandrapur, Maharashtra",
   },
+  ranikhet: {
+    name: "Rani Khet",
+    hindi: "रानी खेत",
+    address: "Datala Road, opposite Big Bull Turf, Chandrapur, Maharashtra 442401",
+    mapQuery: "Ranikhet Meadows, Datala Road, Chandrapur, Maharashtra 442401",
+  },
 } satisfies Record<string, Place>;
 
 export const venue = {
@@ -149,7 +155,7 @@ export const daysBySide = {
   ],
 } satisfies Record<GuestSide, { day: 1 | 2; label: string; date: string; theme: string; verse: string[] }[]>;
 
-const { lawn, mandir } = places;
+const { lawn, mandir, ranikhet } = places;
 
 export const events: WeddingEvent[] = [
   {
@@ -171,7 +177,7 @@ export const events: WeddingEvent[] = [
     side: "bride",
     day: 1,
     time: "10:00 AM",
-    place: lawn,
+    place: mandir,
     description: "The family offers ghee to the bride with their blessings.",
     isoStart: "2027-01-24T10:00:00+05:30",
     isoEnd: null,
@@ -220,7 +226,7 @@ export const events: WeddingEvent[] = [
     side: "bride",
     day: 1,
     time: "2:30 PM",
-    place: lawn,
+    place: mandir,
     description: "The maternal family is welcomed as they bring gifts and blessings for Harshita’s family.",
     isoStart: "2027-01-24T14:30:00+05:30",
     isoEnd: null,
@@ -232,7 +238,7 @@ export const events: WeddingEvent[] = [
     side: "both",
     day: 1,
     time: "7:00 PM",
-    place: lawn,
+    place: ranikhet,
     dressCode: "Royal evening — festive formal, jewel tones",
     description: "An evening of music and dance on the eve of the wedding.",
     isoStart: "2027-01-24T19:00:00+05:30",
@@ -245,7 +251,7 @@ export const events: WeddingEvent[] = [
     side: "both",
     day: 2,
     time: "9:00 AM",
-    place: lawn,
+    place: ranikhet,
     description: "The wedding day begins with a morning of fun.",
     isoStart: "2027-01-25T09:00:00+05:30",
     isoEnd: null,
@@ -347,20 +353,20 @@ export const rsvpFunctions = [
 
 /** One photo per function, shown on both the schedule and the timeline. */
 export const eventImages: Record<string, ImageKey> = {
-  "vinayak-groom": "diya-lamp",
-  ghritpaan: "bandhani",
-  pithi: "haldi",
-  vinayak: "diya-lamp",
-  "mayra-groom": "bandhani-2",
-  mayra: "bandhani-2",
-  sangeet: "shoot-lake-14",
-  carnival: "couple-piggyback",
-  nikasi: "shoot-sea-16",
-  baraat: "shoot-golden-3",
-  varmala: "shoot-lake-10",
-  reception: "diyas",
-  panigrahan: "marigold",
-  vidaai: "lake-palace",
+  "vinayak-groom": "event-vinayak",
+  ghritpaan: "event-ghritpaan",
+  pithi: "event-pithi",
+  vinayak: "event-vinayak",
+  "mayra-groom": "event-mayra-groom",
+  mayra: "event-mayra",
+  sangeet: "event-sangeet",
+  carnival: "event-carnival",
+  nikasi: "event-nikasi",
+  baraat: "event-baraat",
+  varmala: "event-varmala",
+  reception: "event-reception",
+  panigrahan: "event-panigrahan",
+  vidaai: "event-vidaai",
 };
 
 export type Milestone = {
@@ -386,7 +392,7 @@ const room = (slug: string, extra: Partial<Milestone> = {}): Milestone => {
     hindi: e.hindi,
     date: daysBySide.bride.find((d) => d.day === e.day)!.date,
     time: e.time,
-    venue: e.location ?? e.place.name,
+    venue: e.location ?? `${e.place.name}, ${e.place.address}`,
     mapQuery: e.place.mapQuery,
     dressCode: e.dressCode,
     description: e.description,
@@ -732,8 +738,8 @@ export const faqsFor = (side: GuestSide): Faq[] => {
     {
       q: "Where are the functions?",
       a: bride
-        ? "At Imperial Lawn, Datala Road, Chandrapur, Maharashtra."
-        : "On 24 January the tilak and mayra are at Shri Balaji Mandir, Datala Road, Chandrapur, and the Sangeet is at Imperial Lawn, also on Datala Road. On 25 January the Carnival and the wedding are at Imperial Lawn; the nikasi sets out from the mandir.",
+        ? "On 24 January the Ghritpaan and Mayra are at Shri Balaji Mandir, the Pithi and Vinayak Sthapana at Imperial Lawn, and the Sangeet at Rani Khet. On 25 January the Carnival is at Rani Khet and the wedding at Imperial Lawn. All are on Datala Road, Chandrapur, Maharashtra."
+        : "On 24 January the tilak and mayra are at Shri Balaji Mandir, Datala Road, Chandrapur, and the Sangeet is at Rani Khet, also on Datala Road. On 25 January the Carnival is at Rani Khet and the wedding at Imperial Lawn; the nikasi sets out from the mandir.",
       link: { href: "/venue", label: "Venue & map" },
     },
     {

@@ -21,7 +21,7 @@ export function knowledgeFor(side: GuestSide) {
     "\n## Functions (all times IST)",
     ...eventsFor(side).map((e) =>
       lines([
-        `- ${e.name} (${e.hindi}): ${daysBySide[side].find((d) => d.day === e.day)?.date}, ${e.time}${e.timeNote ? ` (${e.timeNote})` : ""}, at ${e.location ?? e.place.name}. ${e.description}${e.dressCode ? ` Dress: ${e.dressCode}.` : ""}`,
+        `- ${e.name} (${e.hindi}): ${daysBySide[side].find((d) => d.day === e.day)?.date}, ${e.time}${e.timeNote ? ` (${e.timeNote})` : ""}, at ${e.location ?? `${e.place.name}, ${e.place.address}`}. ${e.description}${e.dressCode ? ` Dress: ${e.dressCode}.` : ""}`,
       ]),
     ),
     "\n## Places",

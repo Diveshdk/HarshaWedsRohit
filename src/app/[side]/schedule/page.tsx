@@ -19,8 +19,8 @@ export default async function SchedulePage({ params }: SideProps) {
     <>
       <PageHero hindi="कार्यक्रम" title="The Schedule" kicker="Everything, day by day">
         {side === "bride"
-          ? "Every function for the bride’s side on 24 and 25 January 2027, at Imperial Lawn, Datala Road, Chandrapur."
-          : "Every function for the groom’s side on 24 and 25 January 2027, at Shri Balaji Mandir and Imperial Lawn, Datala Road, Chandrapur."}
+          ? "Every function for the bride’s side on 24 and 25 January 2027, at Shri Balaji Mandir, Imperial Lawn and Rani Khet, Datala Road, Chandrapur."
+          : "Every function for the groom’s side on 24 and 25 January 2027, at Shri Balaji Mandir, Imperial Lawn and Rani Khet, Datala Road, Chandrapur."}
       </PageHero>
 
       {/* day selector — sticky so it is always one tap away */}
@@ -76,7 +76,7 @@ export default async function SchedulePage({ params }: SideProps) {
                         <dt className="font-semibold text-maroon">For</dt>
                         <dd>{sideLabel[e.side]}</dd>
                         <dt className="font-semibold text-maroon">Where</dt>
-                        <dd>{e.location ?? e.place.name}, Datala Road</dd>
+                        <dd>{e.location ?? `${e.place.name}, ${e.place.address}`}</dd>
                         {e.dressCode && (
                           <>
                             <dt className="font-semibold text-maroon">Wear</dt>

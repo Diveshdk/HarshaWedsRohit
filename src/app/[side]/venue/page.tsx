@@ -71,10 +71,11 @@ export default async function VenuePage({ params }: SideProps) {
           </h2>
           <Divider className="mt-4" />
           <div className="mt-10">
-            <ul className="mx-auto grid max-w-4xl gap-6 sm:grid-cols-2">
+            <ul className="mx-auto grid max-w-5xl gap-6 md:grid-cols-3">
               {[
-                { p: places.lawn, what: "The Sangeet and the bride’s side ceremonies on 24 January, and the Carnival, varmala, reception and pheras on 25 January." },
-                { p: places.mandir, what: "The groom’s side ceremonies on 24 January. The baraat sets out from here on 25 January." },
+                { p: places.lawn, what: "The bride’s Pithi and Vinayak Sthapana on 24 January, and the varmala, reception and pheras on 25 January." },
+                { p: places.ranikhet, what: "The Sangeet Sandhya on 24 January and the Carnival on 25 January." },
+                { p: places.mandir, what: "The bride’s Ghritpaan and Mayra, and the groom’s side ceremonies, on 24 January. The baraat sets out from here on 25 January." },
               ].map(({ p, what }) => (
                 <li key={p.name} className="border border-gold/60 bg-ivory-deep/60 px-6 py-8 text-center">
                   <p className="font-deva text-lg text-terracotta">{p.hindi}</p>
