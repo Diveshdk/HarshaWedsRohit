@@ -108,6 +108,14 @@ export const doors: Record<GuestSide, { hindi: string; name: string; side: strin
   groom: { hindi: "लड़के वाले", name: "Ladke Waale", side: "Groom’s side", family: "Bajaj Family", familyHindi: "बजाज परिवार" },
 };
 
+/** Each family’s printed invitation, as a Google Drive file id. The groom’s has not been shared yet. */
+const patrikaFile: Partial<Record<GuestSide, string>> = { bride: "1YiwnJfH5BKMkM4W8QhETrztfhexYTcnk" };
+
+export const patrikaFor = (side: GuestSide) => {
+  const id = patrikaFile[side];
+  return id ? { view: `https://drive.google.com/file/d/${id}/view`, download: `https://drive.google.com/uc?export=download&id=${id}` } : null;
+};
+
 /** Only the bride’s side is asked to RSVP. */
 export const hasRsvp = (side: GuestSide) => side === "bride";
 
@@ -554,22 +562,22 @@ export const families: {
       { name: "Harshita Kankani", relation: "The Bride", initial: "H" },
     ],
     hosts: [
-      { title: "विनीत", meaning: "With humble regards", lines: ["सौ. कविता – श्री गिरिराज कांकानी", "सौ. पूजा – श्री शिवदयाल कांकानी"] },
+      { title: "विनीत", meaning: "With humble regards", lines: ["गिरिराज, शिवदयाल कांकानी"] },
       {
         title: "दर्शनाभिलाषी",
         meaning: "Longing to see you",
-        lines: ["बृजगोपाल, नारायणलाल, मनोजकुमार, राजकुमार", "एवं समस्त कांकानी परिवार"],
+        lines: ["जुगलकिशोर, बृजगोपाल, नारायणलाल कांकानी"],
       },
-      { title: "स्वागतोत्सुक", meaning: "Eager to welcome you", lines: ["दिवेश, निहाल, साकेत", "एवं समस्त कांकानी परिवार"] },
+      { title: "स्वागतोत्सुक", meaning: "Eager to welcome you", lines: ["दिवेश, निहाल, सिया, साकेत", "एवं समस्त कांकानी परिवार"] },
       {
         title: "विशेष प्रार्थी",
         meaning: "With a special request",
-        lines: ["सौ. संगीता – श्री जुगलकिशोरजी पेरीवाल (जयपुर)", "सौ. हेमा – श्री किशनजी बंग (किशनगढ़)"],
+        lines: ["श्री जुगलकिशोरजी पेरीवाल (जयपुर)", "श्री किशनजी बंग (किशनगढ़)"],
       },
       {
         title: "ननिहाल पक्ष",
         meaning: "The maternal family",
-        lines: ["सौ. सूरजदेवी – श्री चम्पालालजी भराड़िया", "श्री राजगोपालजी भराड़िया, श्री गोविंदगोपालजी भराड़िया", "(इचलकरंजी)"],
+        lines: ["श्री चम्पालालजी भराड़िया", "श्री राजगोपालजी भराड़िया, श्री गोविंदगोपालजी भराड़िया", "(इचलकरंजी)"],
       },
     ],
   },
