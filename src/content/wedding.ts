@@ -113,7 +113,7 @@ const patrikaFile: Partial<Record<GuestSide, string>> = { bride: "1YiwnJfH5BKMkM
 
 export const patrikaFor = (side: GuestSide) => {
   const id = patrikaFile[side];
-  return id ? { view: `https://drive.google.com/file/d/${id}/view`, download: `https://drive.google.com/uc?export=download&id=${id}` } : null;
+  return id ? `https://drive.google.com/file/d/${id}/view` : null;
 };
 
 /** Only the bride’s side is asked to RSVP. */

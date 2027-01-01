@@ -25,7 +25,6 @@ const TEXT = {
     schedule: "See the schedule",
     rsvp: "RSVP",
     viewPatrika: "View patrika",
-    downloadPatrika: "Download patrika",
   },
   hi: {
     eyebrow: "आप सादर आमंत्रित हैं",
@@ -41,7 +40,6 @@ const TEXT = {
     schedule: "कार्यक्रम देखें",
     rsvp: "फ़ॉर्म भरें",
     viewPatrika: "पत्रिका देखें",
-    downloadPatrika: "पत्रिका डाउनलोड करें",
   },
 };
 
@@ -155,21 +153,15 @@ export default function InviteCard({ side }: { side: GuestSide }) {
               )}
             </div>
             {patrika && (
-              <div className="relative mt-3 flex flex-wrap justify-center gap-3">
-                {[
-                  [patrika.view, t.viewPatrika],
-                  [patrika.download, t.downloadPatrika],
-                ].map(([href, label]) => (
-                  <a
-                    key={href}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`border border-gold px-5 py-3 font-semibold text-maroon transition-colors hover:bg-gold-soft ${caps}`}
-                  >
-                    {label}
-                  </a>
-                ))}
+              <div className="relative mt-3 flex justify-center">
+                <a
+                  href={patrika}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`border border-gold px-5 py-3 font-semibold text-maroon transition-colors hover:bg-gold-soft ${caps}`}
+                >
+                  {t.viewPatrika}
+                </a>
               </div>
             )}
           </div>
