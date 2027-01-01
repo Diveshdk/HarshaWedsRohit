@@ -1,7 +1,7 @@
 /* Function photos shared by the family, in /public/images/events.
    Each entry: [width, height, crop focus, description]. */
 export const eventPhotos = {
-  ghritpaan: [620, 350, "55% 50%", "A brass bowl of ghee with a ritual spoon"],
+  ghritpaan: [800, 448, "48% 50%", "A copper pot of ghee with a spoon"],
   pithi: [1024, 768, "68% 40%", "Henna-covered hands with turmeric and bangles"],
   vinayak: [400, 600, "50% 28%", "A garlanded Ganesha idol surrounded by flowers"],
   mayra: [335, 597, "50% 55%", "A battisi box filled with thirty-two offerings"],

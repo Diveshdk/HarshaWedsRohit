@@ -4,7 +4,7 @@ import PageHero from "@/components/PageHero";
 import ActionLink, { mapsUrl } from "@/components/ActionLink";
 import { CardFrame, Divider, Lotus, Ph } from "@/components/ornaments";
 import Reveal from "@/components/Reveal";
-import { contactsFor, isPlaceholder, venue } from "@/content/wedding";
+import { contactsFor, isPlaceholder, venueFor } from "@/content/wedding";
 import { getSide, type SideProps } from "@/lib/side";
 
 export const metadata: Metadata = { title: "Contact", ...preview("contact") };
@@ -12,7 +12,9 @@ export const metadata: Metadata = { title: "Contact", ...preview("contact") };
 const digits = (v: string) => v.replace(/[^\d+]/g, "");
 
 export default async function ContactPage({ params }: SideProps) {
-  const contacts = contactsFor(await getSide(params));
+  const side = await getSide(params);
+  const venue = venueFor(side);
+  const contacts = contactsFor(side);
   return (
     <>
       <PageHero hindi="संपर्क" title="The Royal Courtyard" kicker="Contact">

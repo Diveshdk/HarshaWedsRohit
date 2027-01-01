@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { couple, hasRsvp, venue, wedding, type GuestSide } from "@/content/wedding";
+import { couple, hasRsvp, venueFor, wedding, type GuestSide } from "@/content/wedding";
 import { shootSrc } from "@/content/shoots";
 import { cuspedArchPath } from "@/lib/arch";
 import { Divider, Ph, Toran } from "../ornaments";
@@ -18,6 +18,7 @@ export default function InviteCard({ side }: { side: GuestSide }) {
   const y = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["0%", "-3%"]);
   const photo = shootSrc("shoot-lake-15");
   const rsvp = hasRsvp(side);
+  const venue = venueFor(side);
 
   return (
     <section ref={ref} id="invitation" className="relative scroll-mt-[var(--nav-h)] overflow-hidden bg-ivory py-20 sm:py-28">

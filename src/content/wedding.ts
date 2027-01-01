@@ -78,6 +78,17 @@ export const venue = {
   landmarks: ["Shri Balaji Mandir, Datala Road — where the baraat sets out from"],
 };
 
+/** The venue each side is shown: Imperial Lawn for the bride’s, Shri Balaji Mandir for the groom’s. */
+export const venueFor = (side: "bride" | "groom") =>
+  side === "bride"
+    ? venue
+    : {
+        ...venue,
+        name: places.mandir.name,
+        mapQuery: places.mandir.mapQuery as string | null,
+        landmarks: ["Imperial Lawn, Datala Road — where the baraat arrives for the wedding"],
+      };
+
 /** Whose patrika a function appears on. "both" = celebrated together. */
 export type Side = "bride" | "groom" | "both";
 

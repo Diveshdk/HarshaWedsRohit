@@ -5,7 +5,7 @@ import PageHero from "@/components/PageHero";
 import { CardFrame, Divider, Ph } from "@/components/ornaments";
 import ActionLink, { mapsUrl } from "@/components/ActionLink";
 import Reveal from "@/components/Reveal";
-import { isPlaceholder, places, venue } from "@/content/wedding";
+import { isPlaceholder, places, venueFor } from "@/content/wedding";
 import { getSide, type SideProps } from "@/lib/side";
 
 export const metadata: Metadata = { title: "The Venue", ...preview("venue") };
@@ -21,25 +21,14 @@ function Block({ title, hindi, children }: { title: string; hindi: string; child
 }
 
 export default async function VenuePage({ params }: SideProps) {
-  await getSide(params);
+  const side = await getSide(params);
+  const venue = venueFor(side);
   const mapReady = !!venue.mapQuery;
   return (
     <>
       <PageHero hindi="स्थान" title="The Palace" kicker="Where we gather" />
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <Reveal className="mx-auto mb-10 max-w-4xl">
-          <Image
-            src="/images/venue/stage.jpg"
-            alt="A wedding stage with white flower arches, chandeliers and a white sofa"
-            width={1360}
-            height={765}
-            sizes="(max-width: 896px) 100vw, 896px"
-            priority
-            className="h-auto w-full border border-gold/60 p-2"
-          />
-        </Reveal>
-
         {/* address card */}
         <Reveal className="mx-auto max-w-2xl">
           <CardFrame className="bg-ivory-deep/70 px-6 py-10 text-center sm:px-12">
@@ -73,11 +62,19 @@ export default async function VenuePage({ params }: SideProps) {
           <div className="mt-10">
             <ul className="mx-auto grid max-w-5xl gap-6 md:grid-cols-3">
               {[
-                { p: places.lawn, what: "The bride’s Pithi and Vinayak Sthapana on 24 January, and the varmala, reception and pheras on 25 January." },
-                { p: places.ranikhet, what: "The Sangeet Sandhya on 24 January and the Carnival on 25 January." },
-                { p: places.mandir, what: "The bride’s Ghritpaan and Mayra, and the groom’s side ceremonies, on 24 January. The baraat sets out from here on 25 January." },
-              ].map(({ p, what }) => (
-                <li key={p.name} className="border border-gold/60 bg-ivory-deep/60 px-6 py-8 text-center">
+                { p: places.lawn, photo: { src: "/images/venue/stage.jpg", alt: "A wedding stage with white flower arches, chandeliers and a white sofa", focus: "50% 50%" }, what: "The bride’s Pithi and Vinayak Sthapana on 24 January, and the varmala, reception and pheras on 25 January." },
+                { p: places.ranikhet, photo: { src: "/images/venue/rani-khet.jpg", alt: "The open pavilion at Rani Khet", focus: "50% 42%" }, what: "The Sangeet Sandhya on 24 January and the Carnival on 25 January." },
+                { p: places.mandir, photo: { src: "/images/events/nikasi.jpg", alt: "The golden towers of Shri Balaji Mandir", focus: "70% 40%" }, what: "The bride’s Ghritpaan and Mayra, and the groom’s side ceremonies, on 24 January. The baraat sets out from here on 25 January." },
+              ]
+                // the guest’s own venue comes first
+                .sort((a, b) => Number(b.p.name === venue.name) - Number(a.p.name === venue.name))
+                .map(({ p, what, photo }) => (
+                <li key={p.name} className="border border-gold/60 bg-ivory-deep/60 px-6 py-6 text-center">
+                  {photo && (
+                    <div className="relative mb-6 aspect-[4/3] w-full">
+                      <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 768px) 90vw, 300px" className="object-cover" style={{ objectPosition: photo.focus }} />
+                    </div>
+                  )}
                   <p className="font-deva text-lg text-terracotta">{p.hindi}</p>
                   <h3 className="mt-1 text-3xl">{p.name}</h3>
                   <p className="mt-1 text-ink/80">{p.address}</p>

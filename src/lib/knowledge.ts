@@ -5,13 +5,14 @@
  */
 import {
   contactsFor, couple, daysBySide, dressCodesFor, eventsFor, families, faqsFor,
-  hasRsvp, isPlaceholder, places, sights, travel, venue, wedding, type GuestSide,
+  hasRsvp, isPlaceholder, places, sights, travel, venueFor, wedding, type GuestSide,
 } from "@/content/wedding";
 
 const known = (v: string) => (isPlaceholder(v) ? null : v);
 const lines = (list: (string | null | undefined | false)[]) => list.filter(Boolean).join("\n");
 
 export function knowledgeFor(side: GuestSide) {
+  const venue = venueFor(side);
   return lines([
     `Couple: ${couple.bride.full} (bride; ${couple.bride.parents}) and ${couple.groom.full} (groom; ${couple.groom.parents}).`,
     `Wedding: ${wedding.date}, celebrations ${wedding.dateRange}, ${wedding.city}.`,

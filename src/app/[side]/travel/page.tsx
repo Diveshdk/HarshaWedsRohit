@@ -6,7 +6,7 @@ import ActionLink, { mapsUrl } from "@/components/ActionLink";
 import { ArchPhoto } from "@/components/frames";
 import { Divider, Ph } from "@/components/ornaments";
 import Reveal from "@/components/Reveal";
-import { hasRsvp, isPlaceholder, sights, travel, venue } from "@/content/wedding";
+import { hasRsvp, isPlaceholder, sights, travel, venueFor } from "@/content/wedding";
 import { getSide, type SideProps } from "@/lib/side";
 
 export const metadata: Metadata = { title: "Travel", ...preview("travel") };
@@ -47,7 +47,7 @@ const Icons = {
 const directions = (to: string, from?: string) =>
   `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(to)}${from ? `&origin=${encodeURIComponent(from)}` : ""}`;
 
-function Leg({ id, title, hindi, iconKey, from, children }: { id: string; title: string; hindi: string; iconKey: keyof typeof Icons; from?: string; children: React.ReactNode }) {
+function Leg({ id, title, hindi, iconKey, from, venue, children }: { venue: ReturnType<typeof venueFor>; id: string; title: string; hindi: string; iconKey: keyof typeof Icons; from?: string; children: React.ReactNode }) {
   return (
     <Reveal className="h-full">
       <section id={id} className="relative flex h-full scroll-mt-28 flex-col bg-ivory-deep/60 px-6 pb-8 pt-10 text-center">
@@ -83,6 +83,7 @@ const Note = ({ text }: { text: string }) => (isPlaceholder(text) ? null : <p cl
 
 export default async function TravelPage({ params }: SideProps) {
   const side = await getSide(params);
+  const venue = venueFor(side);
   const hasLocal = !isPlaceholder(travel.local.notes);
   return (
     <>
@@ -106,17 +107,17 @@ export default async function TravelPage({ params }: SideProps) {
         </nav>
 
         <div className="grid gap-6 md:grid-cols-3">
-          <Leg id="air" title="By Air" hindi="हवाई मार्ग" iconKey="air" from="Dr. Babasaheb Ambedkar International Airport, Nagpur">
+          <Leg venue={venue} id="air" title="By Air" hindi="हवाई मार्ग" iconKey="air" from="Dr. Babasaheb Ambedkar International Airport, Nagpur">
             <Row k="Airport" v={travel.air.airport} />
             <Row k="To venue" v={travel.air.distance} />
             <Note text={travel.air.notes} />
           </Leg>
-          <Leg id="train" title="By Train" hindi="रेल मार्ग" iconKey="train" from="Chandrapur Railway Station, Maharashtra">
+          <Leg venue={venue} id="train" title="By Train" hindi="रेल मार्ग" iconKey="train" from="Chandrapur Railway Station, Maharashtra">
             <Row k="Station" v={travel.train.station} />
             <Row k="To venue" v={travel.train.distance} />
             <Note text={travel.train.notes} />
           </Leg>
-          <Leg id="road" title="By Road" hindi="सड़क मार्ग" iconKey="road">
+          <Leg venue={venue} id="road" title="By Road" hindi="सड़क मार्ग" iconKey="road">
             {travel.road.from.map((r, i) => (
               <Row key={i} k={r.city} v={r.time} />
             ))}
@@ -129,7 +130,7 @@ export default async function TravelPage({ params }: SideProps) {
             <Reveal>
               <ArchPhoto image="jaisalmer-fort" className="mx-auto aspect-[4/5] w-full max-w-[380px]" sizes="380px" />
             </Reveal>
-            <Leg id="local" title="Local Transport" hindi="स्थानीय यातायात" iconKey="local">
+            <Leg venue={venue} id="local" title="Local Transport" hindi="स्थानीय यातायात" iconKey="local">
               <p>{travel.local.notes}</p>
             </Leg>
           </div>

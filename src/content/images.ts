@@ -122,7 +122,7 @@ const gate: SiteImage = {
 const event = Object.fromEntries(
   Object.entries(eventPhotos).map(([slug, [width, height, , alt]]) => [
     `event-${slug}`,
-    { src: `/images/events/${slug}.jpg`, width, height, alt, placeholder: false } satisfies SiteImage,
+    { src: `/images/events/${slug === "ghritpaan" ? "ghee-pilai" : slug}.jpg`, width, height, alt, placeholder: false } satisfies SiteImage,
   ]),
 ) as Record<EventPhotoKey, SiteImage>;
 
