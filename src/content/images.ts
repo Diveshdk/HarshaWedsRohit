@@ -74,7 +74,7 @@ const alts = {
 } as const;
 
 type CoupleKey = `couple-${CouplePhoto}`;
-export type ImageKey = keyof typeof alts | CoupleKey | ShootKey | "schedule-gate" | EventPhotoKey;
+export type ImageKey = keyof typeof alts | CoupleKey | ShootKey | "schedule-gate" | "venue-door" | EventPhotoKey;
 
 type CreditEntry = Credit & { width: number; height: number };
 const creditMap = credits as Record<string, CreditEntry>;
@@ -126,7 +126,16 @@ const event = Object.fromEntries(
   ]),
 ) as Record<EventPhotoKey, SiteImage>;
 
-export const images: Record<ImageKey, SiteImage> = { ...placeholders, ...couple, ...shoot, ...event, "schedule-gate": gate };
+/** Rani Khet, the cover of the Venue door */
+const venueDoor: SiteImage = {
+  src: "/images/venue/rani-khet.jpg",
+  width: 287,
+  height: 510,
+  alt: "The open pavilion at Rani Khet",
+  placeholder: false,
+};
+
+export const images: Record<ImageKey, SiteImage> = { ...placeholders, ...couple, ...shoot, ...event, "schedule-gate": gate, "venue-door": venueDoor };
 
 const focus: Partial<Record<ImageKey, string>> = {
   "shoot-golden-3": "50% 65%",

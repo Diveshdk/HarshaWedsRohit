@@ -19,7 +19,7 @@ export const rooms: Room[] = [
   { href: "/schedule", label: "Schedule", title: "The Schedule", hindi: "कार्यक्रम", line: "Two days, hour by hour", image: "schedule-gate" },
   { href: "/gallery", label: "Gallery", title: "Memories", hindi: "यादें", line: "Moments, framed", image: "couple-meadow" },
   { href: "/royal-court", label: "Families", title: "The Royal Court", hindi: "परिवार", line: "Kankani & Bajaj", image: "patrika-gate" },
-  { href: "/venue", label: "Venue", title: "The Palace", hindi: "स्थान", line: "Where we gather" },
+  { href: "/venue", label: "Venue", title: "The Palace", hindi: "स्थान", line: "Where we gather", image: "venue-door" },
   { href: "/travel", label: "Travel", title: "The Journey Here", hindi: "सफ़र", line: "Air, rail & road", image: "jaisalmer-fort" },
   { href: "/dress-code", label: "Dress Code", title: "What to Wear", hindi: "पोशाक", line: "Colours of each celebration", image: "bandhani", locked: true },
 ];
