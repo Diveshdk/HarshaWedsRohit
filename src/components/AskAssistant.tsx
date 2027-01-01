@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { GuestSide } from "@/content/wedding";
 
@@ -22,6 +23,8 @@ export default function AskAssistant({ side }: { side: GuestSide }) {
   const [waiting, setWaiting] = useState(false);
   const [hint, setHint] = useState(false);
   const end = useRef<HTMLDivElement>(null);
+  /* the home page opens on a photograph of the couple: no message over it on smaller screens */
+  const onHome = usePathname() === `/${side}`;
 
   /* the invitation to ask: shown once per visit, for 5 seconds */
   useEffect(() => {
@@ -70,7 +73,7 @@ export default function AskAssistant({ side }: { side: GuestSide }) {
       /* sits above the hero's ambience button, which holds the very corner */
       <div className="fixed bottom-20 right-3 z-40 flex items-center gap-3">
         {hint && (
-          <div className="rise flex max-w-[calc(100vw-6.5rem)] items-center border border-gold bg-ivory text-sm text-maroon shadow-lg">
+          <div className={`rise flex max-w-[calc(100vw-6.5rem)] items-center border border-gold bg-ivory text-sm text-maroon shadow-lg ${onHome ? "max-xl:hidden" : ""}`}>
             <button type="button" onClick={() => { dismiss(); setOpen(true); }} className="py-2 pl-3 text-left">
               Ask any question about the wedding
             </button>

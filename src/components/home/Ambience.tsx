@@ -95,7 +95,7 @@ export default function Ambience({ className = "" }: { className?: string }) {
           />
         ))}
       </span>
-      {on ? "Ambience on" : "Play ambience"}
+      <span>{on ? "Ambience on" : "Play ambience"}</span>
     </button>
   );
 }
